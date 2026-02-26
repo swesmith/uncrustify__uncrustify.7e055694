@@ -1,0 +1,34 @@
+/**
+ * @file unicode.h
+ * prototypes for unicode.cpp
+ *
+ * @author  Ben Gardner
+ * @license GPL v2+
+ */
+#ifndef UNICODE_H_INCLUDED
+#define UNICODE_H_INCLUDED
+
+#include "uncrustify_types.h"
+#include <deque>
+#include <vector>
+
+
+void write_bom();
+
+
+/**
+ * @param ch the 31-bit char value
+ */
+void write_char(int ch);
+
+
+void write_string(const UncText &text);
+
+
+//! Figure out the encoding and convert to an int sequence
+bool decode_unicode(MemoryFile &fm);
+
+
+void encode_utf8(int ch, std::vector<uint8_t> &res);
+
+#endif /* UNICODE_H_INCLUDED */
