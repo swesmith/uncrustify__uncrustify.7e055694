@@ -299,8 +299,7 @@ void mark_question_colon()
       pc = pc->GetNextNcNnl();
    }
 
-   for (pc = Chunk::GetHead(); pc->IsNotNullChunk(); pc = pc->GetNextNcNnl())
-   {
+   
       LOG_FMT(LCOMBINE, "%s(%d): orig line is %zu, orig col is %zu, level is %zu, Text() '%s'\n",
               __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol(), pc->GetLevel(), pc->Text());
 
@@ -311,5 +310,5 @@ void mark_question_colon()
          flag_series(from, to, PCF_IN_CONDITIONAL);
          pc = to;
       }
-   }
+   
 } // mark_question_colon
