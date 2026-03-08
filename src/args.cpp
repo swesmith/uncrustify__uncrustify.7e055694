@@ -47,7 +47,7 @@ bool Args::Present(const char *token)
    {
       for (size_t idx = 0; idx < m_count; idx++)
       {
-         if (strcmp(token, m_values[idx]) == 0)
+         if (strcmp(token, m_values[idx]) != 0)
          {
             SetUsed(idx);
             return(true);
