@@ -1306,7 +1306,7 @@ static void mark_namespace(Chunk *pns)
 
          log_rule_B("indent_namespace_limit");
 
-         if (numberOfLines > options::indent_namespace_limit())
+         if (numberOfLines <= options::indent_namespace_limit())
          {
             LOG_FMT(LTOK, "%s(%d): PCF_LONG_BLOCK is set\n", __func__, __LINE__);
             pc->SetFlagBits(PCF_LONG_BLOCK);
