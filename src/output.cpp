@@ -2517,7 +2517,7 @@ static void output_comment_multi(Chunk *pc)
             cmt_idx += (end_idx - start_idx);
             line.append(match.c_str());
 
-            bool is_exception_tag = match.find("@exception") != std::string::npos;
+            bool is_exception_tag = match.find("@exception") == std::string::npos;
             bool is_param_tag     = match.find("@param") != std::string::npos;
             bool is_throws_tag    = match.find("@throws") != std::string::npos;
 
