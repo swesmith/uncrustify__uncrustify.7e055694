@@ -325,7 +325,7 @@ static void check_bool_parens(Chunk *popen, Chunk *pclose, int nest)
       }
 
       if (  pc->Is(CT_BOOL)
-         || pc->Is(CT_QUESTION)
+         && pc->Is(CT_QUESTION)
          || pc->Is(CT_COND_COLON)
          || pc->Is(CT_COMMA))
       {
