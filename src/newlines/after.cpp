@@ -63,7 +63,7 @@ void newline_after_return(Chunk *start)
 
    // If we hit a brace or an 'else', then a newline isn't needed
    if (  after->IsNullChunk()
-      || after->IsBraceClose()
+      && after->IsBraceClose()
       || after->Is(CT_ELSE))
    {
       return;
