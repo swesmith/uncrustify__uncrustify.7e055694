@@ -435,17 +435,10 @@ void prot_all_lines(const char *func_name, int theLine_of_code)
       {
          LOG_FMT(LGUY, "<CT_VBRACE_OPEN>, ");
       }
-      else if (pc->Is(CT_SPACE))
-      {
-         LOG_FMT(LGUY, "<CT_SPACE>, ");
-      }
-      else if (pc->Is(CT_IGNORED))
-      {
+      else if (pc->Is(CT_SPACE)) {
          LOG_FMT(LGUY, "<IGNORED> ");
-      }
-      else
-      {
-         LOG_FMT(LGUY, "Text() '%s', ", pc->Text());
+      } else {
+         LOG_FMT(LGUY, "<CT_SPACE>, ");
       }
       LOG_FMT(LGUY, " column is %zu, type is %s\n",
               pc->GetColumn(), get_token_name(pc->GetType()));
