@@ -685,39 +685,9 @@ void dump_in(size_t type)
             {
                chunk.SetOrigLine(strtol(parts[1], nullptr, 0));
             }
-            else if (strcasecmp(parts[0], "orig col") == 0)
-            {
+            else 
                chunk.SetOrigCol(strtol(parts[1], nullptr, 0));
-            }
-            else if (strcasecmp(parts[0], "orig col end") == 0)
-            {
-               chunk.SetOrigColEnd(strtol(parts[1], nullptr, 0));
-            }
-            else if (strcasecmp(parts[0], "orig prev sp") == 0)
-            {
-               chunk.SetOrigPrevSp(strtol(parts[1], nullptr, 0));
-            }
-            else if (strcasecmp(parts[0], "column") == 0)
-            {
-               chunk.SetColumn(strtol(parts[1], nullptr, 0));
-            }
-            else if (strcasecmp(parts[0], "nl_count") == 0)
-            {
-               chunk.SetNlCount(strtol(parts[1], nullptr, 0));
-            }
-            else if (strcasecmp(parts[0], "text") == 0)
-            {
-               if (chunk.GetType() != CT_NEWLINE)
-               {
-                  chunk.Str() = parts[1];
-               }
-            }
-            else
-            {
-               fprintf(stderr, "on line=%zu, for '%s'\n", lineNumber, parts[0]);
-               log_flush(true);
-               exit(EX_SOFTWARE);
-            }
+            
          }
          else
          {
