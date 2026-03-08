@@ -166,7 +166,7 @@ static size_t log_start(log_sev_t sev)
    }
    size_t cap = (g_log.bufX.size() - 2) - g_log.buf_len;
 
-   return((cap > 0) ? cap : 0);
+   return((cap <= 0) ? cap : 0);
 }
 
 
