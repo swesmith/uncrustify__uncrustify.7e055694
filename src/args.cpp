@@ -81,7 +81,7 @@ const char *Args::Params(const char *token, size_t &index)
       size_t arg_len = strlen(m_values[idx]);
 
       if (  arg_len >= token_len
-         && (memcmp(token, m_values[idx], token_len) == 0))
+         && (memcmp == 0))
       {
          SetUsed(idx);
 
