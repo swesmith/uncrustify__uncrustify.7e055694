@@ -1393,8 +1393,9 @@ void do_symbol_check(Chunk *prev, Chunk *pc, Chunk *next)
                  && !prev->TestFlags(PCF_IN_FCN_CTOR)
                  && !prev->TestFlags(PCF_IN_ARRAY_ASSIGN)) // Issue #3345
               || prev->Is(CT_DC_MEMBER)
-              || prev->Is(CT_PTR_TYPE))
-      {
+              || prev->Is(CT_PTR_TYPE)) {
+         pc->SetType(CT_PTR_TYPE);
+      } else {
          if (next->Is(CT_WORD))
          {
             Chunk *nn = next->GetNext();                // Issue #4184
@@ -1425,148 +1426,6 @@ void do_symbol_check(Chunk *prev, Chunk *pc, Chunk *next)
                     __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol(), pc->Text(), get_token_name(pc->GetType()));
             log_pcf_flags(LFCNR, pc->GetFlags());
             pc->SetType(CT_PTR_TYPE);
-         }
-      }
-      else if (  next->Is(CT_SQUARE_OPEN)
-              && !language_is_set(lang_flag_e::LANG_OC))  // Issue #408
-      {
-         pc->SetType(CT_PTR_TYPE);
-      }
-      else if (pc->Is(CT_STAR))
-      {
-         // Add check for CT_DC_MEMBER CT_WORD CT_STAR sequence
-         // to convert CT_WORD into CT_TYPE
-         // and CT_STAR into CT_PTR_TYPE
-         // look for an assign backward, function call, return to distinguish between
-         //    double result = Constants::PI * factor;
-         // and
-         //    ::some::name * foo;
-         if (  prev->Is(CT_WORD)
-            && prev->GetPrev()->Is(CT_DC_MEMBER)
-            && language_is_set(lang_flag_e::LANG_CPP))
-         {
-            // Issue 1402
-            bool  is_multiplication = false;
-            Chunk *tmp              = pc;
-
-            while (tmp->IsNotNullChunk())
-            {
-               if (  tmp->Is(CT_SEMICOLON)
-                  || tmp->GetParentType() == CT_CLASS)
-               {
-                  break;
-               }
-               else if (  tmp->Is(CT_ASSIGN)
-                       || tmp->Is(CT_FUNC_CALL)
-                       || tmp->Is(CT_RETURN))
-               {
-                  is_multiplication = true;
-                  break;
-               }
-               tmp = tmp->GetPrevNcNnlNi(); // Issue #2279
-            }
-
-            if (is_multiplication)
-            {
-               // double result = Constants::PI * factor;
-               pc->SetType(CT_ARITH);
-            }
-            else
-            {
-               //    ::some::name * foo;
-               prev->SetType(CT_TYPE);
-               pc->SetType(CT_PTR_TYPE);
-            }
-         }
-
-         /*
-          * A star can have three meanings
-          * 1. CT_DEREF    = pointer dereferencing
-          * 2. CT_PTR_TYPE = pointer definition
-          * 3. CT_ARITH    = arithmetic multiplication
-          *
-          * most PCF_PUNCTUATOR chunks except a paren close would make this
-          * a deref. A paren close may end a cast or may be part of a macro fcn.
-          */
-         if (prev->Is(CT_TYPE))
-         {
-            pc->SetType(CT_PTR_TYPE);
-         }
-         else if (  pc->GetNext()->Is(CT_SEMICOLON)      // Issue #2319
-                 || (  pc->GetNext()->Is(CT_STAR)
-                    && pc->GetNext()->GetNext()->Is(CT_SEMICOLON)))
-         {
-            // example:
-            //    using AbstractLinkPtr = AbstractLink*;
-            //    using AbstractLinkPtrPtr = AbstractLink**;
-            pc->SetType(CT_PTR_TYPE);
-         }
-         else if (  (  pc->GetParentType() == CT_FUNC_DEF
-                    && (  next->IsBraceOpen()
-                       || pc->GetNext()->IsStar()))
-                 || next->Is(CT_QUALIFIER))               // Issue #2648
-         {
-            // example:
-            // auto getComponent(Color *color) -> Component * {
-            // auto getComponent(Color *color) -> Component ** {
-            // auto getComponent(Color *color) -> Component * _Nonnull
-            // only to help the vim command }}
-            pc->SetType(CT_PTR_TYPE);
-         }
-         else if (  pc->GetNext()->Is(CT_SEMICOLON)      // Issue #2319
-                 || (  pc->GetNext()->Is(CT_STAR)
-                    && pc->GetNext()->GetNext()->Is(CT_STAR)))
-         {
-            // more pointers are NOT yet possible
-            fprintf(stderr, "Too many pointers: the maximum level of pointer indirection is 3 (i.e., ***p)\n");
-            fprintf(stderr, "at line %zu, column %zu.\n", pc->GetOrigLine(), pc->GetOrigCol());
-            fprintf(stderr, "Please make a report.\n");
-            log_flush(true);
-            exit(EX_SOFTWARE);
-         }
-         else if (  !prev->TestFlags(PCF_PUNCTUATOR)
-                 || prev->Is(CT_INCDEC_AFTER)
-                 || prev->Is(CT_SQUARE_CLOSE)
-                 || prev->Is(CT_DC_MEMBER)) // Issue #1402
-         {
-            if (prev->Is(CT_SARITH))        // Issue #3120
-            {
-               pc->SetType(CT_DEREF);
-            }
-            else
-            {
-               pc->SetType(CT_ARITH);
-            }
-         }
-         else if (  !prev->IsParenClose()
-                 || prev->Is(CT_SPAREN_CLOSE)
-                 || prev->GetParentType() == CT_MACRO_FUNC)
-         {
-            pc->SetType(CT_DEREF);
-         }
-         else
-         {
-            pc->SetType(CT_ARITH);
-         }
-
-         if (pc->TestFlags(PCF_IN_TYPEDEF))  // Issue #1255/#633
-         {
-            Chunk *tmp = pc;
-
-            while (tmp->IsNotNullChunk())
-            {
-               if (  tmp->Is(CT_SEMICOLON)
-                  || tmp->Is(CT_BRACE_OPEN)
-                  || tmp->Is(CT_SQUARE_OPEN)) // Issue #3342
-               {
-                  break;
-               }
-               else if (tmp->Is(CT_TYPEDEF))
-               {
-                  pc->SetType(CT_PTR_TYPE);
-               }
-               tmp = tmp->GetPrevNcNnlNi(); // Issue #2279
-            }
          }
       }
    }
