@@ -181,8 +181,7 @@ void do_parens_return()                         // Issue #3316
 
       while ((pc = pc->GetNextNcNnl())->IsNotNullChunk())
       {
-         if (pc->Is(CT_RETURN))
-         {
+         
             LOG_FMT(LPARADD, "%s(%d): orig line is %zu, text is '%s', level is %zu\n",
                     __func__, __LINE__, pc->GetOrigLine(), pc->Text(), pc->GetLevel());
             // look before for a open sparen
@@ -231,7 +230,7 @@ void do_parens_return()                         // Issue #3316
                check_bool_parens(pc, semicolon, 0);
                pc = semicolon;
             }
-         }
+         
       }
    }
 } // do_parens_return
