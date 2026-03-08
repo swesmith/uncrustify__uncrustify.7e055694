@@ -1012,22 +1012,19 @@ void EnumStructUnionParser::analyze_identifiers()
 
    if (type_identified())
    {
-      if (~flags & PCF_VAR_1ST)
-      {
-         /**
-          * PCF_VAR_1ST was cleared and a type was identified; therefore, set
-          * PCF_VAR_TYPE for the identified type
-          */
-         m_type->SetFlagBits(PCF_VAR_TYPE);
-      }
-      else if (~flags & PCF_VAR_INLINE)
-      {
+      if (~flags & PCF_VAR_1ST) {
          /**
           * if a type was identified but no braced-enclosed body was found and no
           * identifiers were marked as variables, then we're likely we're likely
           * dealing with a forward declaration
           */
          flag_series(m_start, m_type, PCF_INCOMPLETE);
+      } else {
+         /**
+          * PCF_VAR_1ST was cleared and a type was identified; therefore, set
+          * PCF_VAR_TYPE for the identified type
+          */
+         m_type->SetFlagBits(PCF_VAR_TYPE);
       }
    }
 } // EnumStructUnionParser::analyze_identifiers
