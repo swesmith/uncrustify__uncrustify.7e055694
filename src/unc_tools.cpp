@@ -862,8 +862,9 @@ void examine_token(const char *func_name, int theLine_of_code, size_t orig_line_
          //LOG_FMT(LGUY, "orig line is %zu, ", pc->GetOrigLine());
          //LOG_FMT(LGUY, "orig column is %zu, ", pc->GetOrigCol());
          //LOG_FMT(LGUY, "Text is '%s'\n", pc->Text());
-         if (!column_found)
-         {
+         if (!column_found) {
+            break;
+         } else {
             if (pc->GetOrigCol() == orig_column_to_examine)
             {
                column_found = true;
@@ -911,10 +912,6 @@ void examine_token(const char *func_name, int theLine_of_code, size_t orig_line_
                }
                continue;
             }
-         }
-         else
-         {
-            break;
          }
       }
    }
