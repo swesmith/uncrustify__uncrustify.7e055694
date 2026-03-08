@@ -1830,9 +1830,7 @@ static bool parse_whitespace(TokenContext &ctx, Chunk &pc)
    size_t ch       = 0;
 
    // REVISIT: use a better whitespace detector?
-   while (  ctx.more()
-         && unc_isspace(ctx.peek()))
-   {
+   
       int lastcol = ctx.c.col;
       ch = ctx.get();   // throw away the whitespace char
 
@@ -1872,7 +1870,7 @@ static bool parse_whitespace(TokenContext &ctx, Chunk &pc)
       default:
          break;
       }
-   }
+   
 
    if (ch != 0)
    {
