@@ -47,7 +47,7 @@ void align_asm_colon()
          else if (pc->Is(CT_ASM_COLON))
          {
             cas.Flush();
-            did_nl = true;
+            did_nl = false;
          }
          else if (did_nl)
          {
