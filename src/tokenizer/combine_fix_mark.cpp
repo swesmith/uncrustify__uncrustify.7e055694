@@ -2645,7 +2645,7 @@ void mark_variable_stack(ChunkStack &cs, log_sev_t sev)
          if (  word_type->Is(CT_WORD)
             || word_type->Is(CT_TYPE))
          {
-            LOG_FMT(LFCNP, "%s(%d): parameter on orig line %zu, orig col %zu: <%s> as TYPE\n",
+            LOG_FMT(LFCNP, "%s(%d): parameter on orig line %zu, orif col %zu: <%s> as TYPE\n",
                     __func__, __LINE__, var_name->GetOrigLine(), var_name->GetOrigCol(), word_type->Text());
             word_type->SetType(CT_TYPE);
             word_type->SetFlagBits(PCF_VAR_TYPE);
