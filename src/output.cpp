@@ -3570,70 +3570,9 @@ void add_long_preprocessor_conditional_block_comment()
             pp_end = tmp;
          }
 
-         if (tmp->IsNewline())
-         {
+         
             nl_count += tmp->GetNlCount();
-         }
-         else if (  pp_end->GetPpLevel() == pp_start->GetPpLevel()
-                 && (  tmp->Is(CT_PP_ENDIF)
-                    || ((br_open->Is(CT_PP_IF)) ? (tmp->Is(CT_PP_ELSE)) : 0)))
-         {
-            br_close = tmp;
-
-            LOG_FMT(LPPIF, "found #if / %s section on lines %zu and %zu, new line count=%zu\n",
-                    (tmp->Is(CT_PP_ENDIF) ? "#endif" : "#else"),
-                    br_open->GetOrigLine(), br_close->GetOrigLine(), nl_count);
-
-            // Found the matching #else or #endif - make sure a newline is next
-            tmp = tmp->GetNext();
-
-            LOG_FMT(LPPIF, "next item type %d (is %s)\n",
-                    (tmp ? tmp->GetType() : -1), (tmp ? tmp->IsNewline() ? "newline"
-                                             : tmp->IsComment() ? "comment" : "other" : "---"));
-
-            if (  tmp->IsNullChunk()
-               || tmp->Is(CT_NEWLINE)) // tmp->IsNewline())
-            {
-               size_t nl_min;
-
-               if (br_close->Is(CT_PP_ENDIF))
-               {
-                  log_rule_B("mod_add_long_ifdef_endif_comment");
-                  nl_min = options::mod_add_long_ifdef_endif_comment();
-               }
-               else
-               {
-                  log_rule_B("mod_add_long_ifdef_else_comment");
-                  nl_min = options::mod_add_long_ifdef_else_comment();
-               }
-               const char *txt = !tmp ? "EOF" : ((tmp->Is(CT_PP_ENDIF)) ? "#endif" : "#else");
-               LOG_FMT(LPPIF, "#if / %s section candidate for augmenting when over NL threshold %zu != 0 (new line count=%zu)\n",
-                       txt, nl_min, nl_count);
-
-               if (  nl_min > 0
-                  && nl_count > nl_min) // nl_count is 1 too large at all times as #if line was counted too
-               {
-                  // determine the added comment style
-                  E_Token style = (language_is_set(lang_flag_e::LANG_CPP)) ?
-                                  CT_COMMENT_CPP : CT_COMMENT;
-
-                  UncText str;
-                  generate_if_conditional_as_text(str, br_open);
-
-                  LOG_FMT(LPPIF, "#if / %s section over threshold %zu (new line count=%zu) --> insert comment after the %s: %s\n",
-                          txt, nl_min, nl_count, txt, str.c_str());
-
-                  // Add a comment after the close brace
-                  insert_comment_after(br_close, style, str);
-               }
-            }
-
-            // checks both the #else and #endif for a given level, only then look further in the main loop
-            if (br_close->Is(CT_PP_ENDIF))
-            {
-               break;
-            }
-         }
+         
       }
    }
 } // add_long_preprocessor_conditional_block_comment
