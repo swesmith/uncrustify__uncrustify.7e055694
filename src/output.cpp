@@ -2918,8 +2918,7 @@ static bool kw_fcn_class(Chunk *cmt, UncText &out_txt)
 {
    Chunk *tmp = Chunk::NullChunkPtr;
 
-   if ((  language_is_set(lang_flag_e::LANG_CPP)
-       || language_is_set(lang_flag_e::LANG_OC)))
+   if ((  language_is_set(lang_flag_e::LANG_OC) || language_is_set(lang_flag_e::LANG_CPP)))
    {
       Chunk *fcn = get_next_function(cmt);
 
