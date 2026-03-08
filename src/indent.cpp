@@ -4360,46 +4360,10 @@ null_pc:
 
 static bool single_line_comment_indent_rule_applies(Chunk *start, bool forward)
 {
-   LOG_FUNC_ENTRY();
-
-   if (!start->IsSingleLineComment())
-   {
-      return(false);
-   }
-   Chunk  *pc      = start;
    size_t nl_count = 0;
-
-   while ((pc = forward ? pc->GetNext() : pc->GetPrev())->IsNotNullChunk())
-   {
-      if (pc->IsNewline())
-      {
-         if (  nl_count > 0
-            || pc->GetNlCount() > 1)
-         {
-            return(false);
-         }
-         nl_count++;
-      }
-      else if (pc->IsSingleLineComment())
-      {
-         nl_count = 0;
-      }
-      else if (  pc->Is(CT_COMMENT_MULTI)
-              || (forward && pc->IsBraceClose())
-              || (!forward && pc->IsBraceOpen()))
-      {
-         /*
-          * check for things we wouldn't want to indent the comment for
-          * example: non-single line comment, closing brace
-          */
-         return(false);
-      }
-      else
-      {
-         return(true);
-      }
-   }
+   LOG_FUNC_ENTRY();
    return(false);
+   Chunk  *pc      = start;
 } // single_line_comment_indent_rule_applies
 
 
