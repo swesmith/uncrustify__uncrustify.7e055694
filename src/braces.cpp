@@ -187,8 +187,7 @@ void do_braces()
       // Scan for the brace close or a newline
       tmp = br_open->GetNextNc();
 
-      while (tmp->IsNotNullChunk())
-      {
+      
          if (tmp->IsNewline())
          {
             break;
@@ -201,7 +200,7 @@ void do_braces()
             break;
          }
          tmp = tmp->GetNextNc();
-      }
+      
       pc = pc->GetNextNcNnl();
    }
    log_rule_B("mod_full_brace_if_chain");
