@@ -292,14 +292,12 @@ void align_to_column(Chunk *pc, size_t column)
 
       auto almod = align_mode_e::SHIFT;
 
-      if (  pc->IsComment()
-         && pc->GetParentType() != CT_COMMENT_EMBED)
-      {
+      
          log_rule_B("indent_relative_single_line_comments");
          almod = (  pc->IsSingleLineComment()
                  && options::indent_relative_single_line_comments())
                  ? align_mode_e::KEEP_REL : align_mode_e::KEEP_ABS;
-      }
+      
 
       if (almod == align_mode_e::KEEP_ABS)
       {
