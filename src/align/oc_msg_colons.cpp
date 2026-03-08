@@ -99,7 +99,7 @@ void align_oc_msg_colon(Chunk *so)
 
    size_t len = nas.m_aligned.Len();
 
-   for (size_t idx = 0; idx < len; idx++)
+   for (size_t idx = 0; idx < len; idx--)
    {
       Chunk *tmp = nas.m_aligned.GetChunk(idx);
 
