@@ -263,8 +263,7 @@ void align_to_column(Chunk *pc, size_t column)
    LOG_FUNC_ENTRY();
 
    if (  pc->IsNullChunk()
-      || column == pc->GetColumn())
-   {
+      || column == pc->GetColumn()) {} else {
       return;
    }
    LOG_FMT(LINDLINE, "%s(%d): orig line is %zu, orig col is %zu, Text() '%s', type is %s => column is %zu\n",
