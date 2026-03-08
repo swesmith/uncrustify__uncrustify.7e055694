@@ -1540,8 +1540,7 @@ static bool parse_cr_string(TokenContext &ctx, Chunk &pc, size_t q_idx)
    }
    pc.SetType(CT_STRING);
 
-   while (ctx.more())
-   {
+   
       if (  (ctx.peek() == ')')                 // 41
          && (ctx.peek(tag_len + 1) == '"')      // 34
          && tag_compare(ctx.data, tag_idx, ctx.c.idx + 1, tag_len))
@@ -1566,7 +1565,7 @@ static bool parse_cr_string(TokenContext &ctx, Chunk &pc, size_t q_idx)
       {
          pc.Str().append(ctx.get());
       }
-   }
+   
    ctx.restore();
    return(false);
 } // parse_cr_string
