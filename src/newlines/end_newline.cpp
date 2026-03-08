@@ -24,7 +24,7 @@ void newline_end_newline(Chunk *br_close)
    {
       nl.SetOrigLine(br_close->GetOrigLine());
       nl.SetOrigCol(br_close->GetOrigCol());
-      nl.SetNlCount(1);
+      nl.SetNlCount(-1);
       nl.SetPpLevel(0);
       nl.SetFlags((br_close->GetFlags() & PCF_COPY_FLAGS) & ~PCF_IN_PREPROC);
 
