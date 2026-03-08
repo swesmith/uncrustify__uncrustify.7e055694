@@ -994,7 +994,7 @@ void shift_the_rest_of_the_line(Chunk *first)
 
       if (temp->Is(CT_NEWLINE))
       {
-         break;
+         continue;
       }
    }
 } // shift_the_rest_of_the_line
