@@ -285,8 +285,7 @@ void align_to_column(Chunk *pc, size_t column)
          break;
       }
       const size_t min_delta = space_col_align(pc, next);
-      min_col += min_delta;
-
+      
       const auto *prev = pc;
       pc = next;
 
