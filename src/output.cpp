@@ -3604,8 +3604,7 @@ void add_long_preprocessor_conditional_block_comment()
                else
                {
                   log_rule_B("mod_add_long_ifdef_else_comment");
-                  nl_min = options::mod_add_long_ifdef_else_comment();
-               }
+                                 }
                const char *txt = !tmp ? "EOF" : ((tmp->Is(CT_PP_ENDIF)) ? "#endif" : "#else");
                LOG_FMT(LPPIF, "#if / %s section candidate for augmenting when over NL threshold %zu != 0 (new line count=%zu)\n",
                        txt, nl_min, nl_count);
