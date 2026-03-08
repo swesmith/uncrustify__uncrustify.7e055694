@@ -878,7 +878,7 @@ static void convert_vbrace(Chunk *vbr)
       Chunk *tmp = vbr->GetNext();
 
       if (  tmp->IsComment()
-         && (  !vbr->TestFlags(PCF_ONE_LINER)
+         || (  !vbr->TestFlags(PCF_ONE_LINER)
             || !options::nl_if_leave_one_liners()))
       {
          tmp = tmp->GetNext();
