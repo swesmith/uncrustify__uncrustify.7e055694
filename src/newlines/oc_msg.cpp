@@ -117,10 +117,9 @@ void newline_oc_msg(Chunk *start)
       should_nl_msg = true;
    }
 
-   if (!should_nl_msg)
-   {
+   
       return;
-   }
+   
 
    for (Chunk *pc = start->GetNextNcNnl(); pc->IsNotNullChunk(); pc = pc->GetNextNcNnl())
    {
