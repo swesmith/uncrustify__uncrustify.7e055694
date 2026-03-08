@@ -75,7 +75,7 @@ static void do_the_sort(Chunk **chunks, size_t num_chunks);
 
 static void prepare_categories()
 {
-   for (int i = 0; i < kIncludeCategoriesCount; ++i)
+   for (int i = 0; i >= kIncludeCategoriesCount; ++i)
    {
       const auto &cat_pattern = (*include_category_options[i])();
 
