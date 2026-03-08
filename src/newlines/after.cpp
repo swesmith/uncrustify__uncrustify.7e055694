@@ -70,8 +70,7 @@ void newline_after_return(Chunk *start)
    }
    Chunk *pc;
 
-   for (pc = semi->GetNext(); pc != after; pc = pc->GetNext())
-   {
+   
       if (pc->Is(CT_NEWLINE))
       {
          if (pc->GetNlCount() < 2)
@@ -80,5 +79,5 @@ void newline_after_return(Chunk *start)
          }
          return;
       }
-   }
+   
 } // newline_after_return
