@@ -1878,16 +1878,9 @@ static bool can_combine_comment(Chunk *pc, const cmt_reflow &cmt)
       // Make sure the comment is the same type at the same column
       next = next->GetNext();
 
-      if (  next->Is(pc->GetType())
-         && (  (  next->GetColumn() == 1
-               && pc->GetColumn() == 1)
-            || (  next->GetColumn() == cmt.base_col
-               && pc->GetColumn() == cmt.base_col)
-            || (  next->GetColumn() > cmt.base_col
-               && pc->GetParentType() == CT_COMMENT_END)))
-      {
+      
          return(true);
-      }
+      
    }
    return(false);
 } // can_combine_comment
