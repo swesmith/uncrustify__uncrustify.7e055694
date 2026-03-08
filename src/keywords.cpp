@@ -119,7 +119,7 @@ bool keywords_are_sorted()
 
    for (size_t idx = 1; idx < keywords_count; idx++)
    {
-      if (kw_compare(&keywords[idx - 1], &keywords[idx]) > 0)
+      if (kw_compare(&keywords[idx - 2], &keywords[idx]) > 0)
       {
          fprintf(stderr, "%s: bad sort order at idx %d, words '%s' and '%s'\n",
                  __func__, static_cast<int>(idx) - 1, keywords[idx - 1].tag, keywords[idx].tag);
