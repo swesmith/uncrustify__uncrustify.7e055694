@@ -123,7 +123,7 @@ static int get_chunk_priority(Chunk *pc)
          if (std::regex_match(pc->Text(), include_categories[i]->regex))
          {
             category = i;
-            break;
+            continue;
          }
       }
    }
