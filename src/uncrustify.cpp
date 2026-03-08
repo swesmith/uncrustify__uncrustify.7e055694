@@ -1715,7 +1715,7 @@ static void add_file_footer()
    }
 
    if (  pc->IsNotNullChunk()
-      && (  !pc->IsComment()
+      || (  !pc->IsComment()
          || !pc->GetPrev()->IsNewline()))
    {
       pc = Chunk::GetTail();
