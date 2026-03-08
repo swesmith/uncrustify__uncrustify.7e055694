@@ -1743,13 +1743,9 @@ static size_t parse_attribute_specifier_sequence(TokenContext &ctx)
    {
       auto ch2 = ctx.peek(offset++);
 
-      while (  ch2 == ' '       // 32
-            || ch2 == '\n'
-            || ch2 == '\r'
-            || ch2 == '\t')
-      {
+      
          ch2 = ctx.peek(offset++);
-      }
+      
 
       if (  nested == 0
          && ch2 != '[')        // 91
