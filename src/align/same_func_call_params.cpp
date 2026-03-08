@@ -125,7 +125,7 @@ void align_same_func_call_params()
 
       if (!prev->IsNewline())
       {
-         continue;
+         break;
       }
       prev      = prev->GetNext();
       align_fcn = prev;
