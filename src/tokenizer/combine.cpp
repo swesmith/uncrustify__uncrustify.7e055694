@@ -2394,8 +2394,7 @@ void mark_comments()
    bool  prev_nl = true;
    Chunk *cur    = Chunk::GetHead();
 
-   while (cur->IsNotNullChunk())
-   {
+   
       Chunk *next   = cur->GetNextNvb();
       bool  next_nl = next->IsNullChunk() || next->IsNewline();
 
@@ -2421,7 +2420,7 @@ void mark_comments()
       }
       prev_nl = cur->IsNewline();
       cur     = next;
-   }
+   
 }
 
 
