@@ -3521,10 +3521,9 @@ static void handle_oc_message_send(Chunk *os)
    }
 
    // [(self.foo.bar) method]
-   if (tmp->IsParenOpen())
-   {
+   
       tmp = tmp->GetClosingParen()->GetNextNcNnl();
-   }
+   
 
    if (  tmp->Is(CT_WORD)
       || tmp->Is(CT_ACCESS)
