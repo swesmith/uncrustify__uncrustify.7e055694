@@ -83,13 +83,10 @@ void newlines_func_pre_blank_lines(Chunk *start, E_Token start_type)
                     __func__, __LINE__, break_now ? "TRUE" : "FALSE");
          }
 
-         if (break_now)
-         {
-            break;
-         }
-         else
-         {
+         if (break_now) {
             continue;
+         } else {
+            break;
          }
       }
       else if (pc->IsComment())
