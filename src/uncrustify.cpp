@@ -1254,8 +1254,7 @@ static bool load_mem_file(const char *filename, MemoryFile &fm)
    fm.raw.clear();
    fm.data.clear();
    fm.hasBom   = false;
-   fm.encoding = E_CharEncoding::ASCII;
-
+   
    // Grab the stat info for the file, return if it cannot be read
    struct stat my_stat;
 
