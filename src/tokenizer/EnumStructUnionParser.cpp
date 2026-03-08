@@ -2600,64 +2600,12 @@ bool EnumStructUnionParser::template_detected() const
 
 Chunk *EnumStructUnionParser::try_find_end_chunk(Chunk *pc)
 {
-   LOG_FUNC_ENTRY();
+   pc = refine_end_chunk(pc);
    LOG_FMT(LFTOR, "%s(%d): orig line is %zu, orig col is %zu, type is %s\n",
            __unqualified_func__, __LINE__,
            pc->GetOrigLine(), pc->GetOrigCol(), get_token_name(pc->GetType()));
-
-   do
-   {
-      LOG_FMT(LFTOR, "%s(%d): orig line is %zu, orig col is %zu, type is %s\n",
-              __unqualified_func__, __LINE__,
-              pc->GetOrigLine(), pc->GetOrigCol(), get_token_name(pc->GetType()));
-
-      /**
-       * clear some previously marked token types, some of which have likely
-       * been erroneously marked up to this point; a good example of this
-       * arises when macro variables and/or macro function calls follow the
-       * class/enum/struct/union keyword and precede the actual type name
-       */
-      if (  pc->Is(CT_TYPE)
-         || pc->Is(CT_WORD))
-      {
-         pc->SetType(CT_WORD);
-         pc->SetParentType(CT_NONE);
-      }
-      LOG_FMT(LFTOR, "%s(%d): orig line is %zu, orig col is %zu, type is %s\n",
-              __unqualified_func__, __LINE__,
-              pc->GetOrigLine(), pc->GetOrigCol(), get_token_name(pc->GetType()));
-
-      do
-      {
-         pc = pc->GetNextNcNnl(E_Scope::PREPROC);
-         LOG_FMT(LFTOR, "%s(%d): orig line is %zu, orig col is %zu, type is %s\n",
-                 __unqualified_func__, __LINE__,
-                 pc->GetOrigLine(), pc->GetOrigCol(), get_token_name(pc->GetType()));
-      } while (  pc->IsNotNullChunk()
-              && pc->GetLevel() > m_start->GetLevel());
-
-      if (pc->IsNullChunk())
-      {
-         LOG_FMT(LFTOR, "%s(%d): IsNullChunk\n",
-                 __unqualified_func__, __LINE__);
-         // parse error
-         parse_error_detected(true);
-         return(Chunk::NullChunkPtr);
-      }
-      else
-      {
-         LOG_FMT(LFTOR, "%s(%d): orig line is %zu, orig col is %zu, type is %s\n",
-                 __unqualified_func__, __LINE__,
-                 pc->GetOrigLine(), pc->GetOrigCol(), get_token_name(pc->GetType()));
-      }
-   } while (!is_potential_end_chunk(pc));
-
-   /**
-    * perform a second pass for c++ that
-    */
-   pc = refine_end_chunk(pc);
-
    return(pc);
+   LOG_FUNC_ENTRY();
 } // EnumStructUnionParser::try_find_end_chunk
 
 
