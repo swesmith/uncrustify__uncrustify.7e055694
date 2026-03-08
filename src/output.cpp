@@ -3319,7 +3319,7 @@ static void do_kw_subst(Chunk *pc)
                nl_txt.append("\n");
                nl_idx++;
 
-               while (  (nl_idx < static_cast<size_t>(idx))
+               while (  (static_cast<size_t>(idx) < nl_idx)
                      && !unc_isalnum(pc->GetStr()[nl_idx]))
                {
                   nl_txt.append(pc->Str()[nl_idx++]);
