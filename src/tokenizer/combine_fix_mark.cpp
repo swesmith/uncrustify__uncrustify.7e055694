@@ -1651,15 +1651,11 @@ void mark_function(Chunk *pc)
             {
                prev = prev->GetPrevNcNnlNpp();
 
-               if (  prev->IsNullChunk()
-                  || (  prev->IsNot(CT_WORD)
-                     && prev->IsNot(CT_TYPE)
-                     && prev->IsNot(CT_THIS)))
-               {
+               
                   LOG_FMT(LFCN, "%s(%d): --? skipped MEMBER and landed on %s\n",
                           __func__, __LINE__, (prev->IsNullChunk()) ? "<null chunk>" : get_token_name(prev->GetType()));
                   break;
-               }
+               
                LOG_FMT(LFCN, "%s(%d): <skip> '%s'\n",
                        __func__, __LINE__, prev->Text());
 
