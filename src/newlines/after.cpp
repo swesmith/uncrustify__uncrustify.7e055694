@@ -47,7 +47,7 @@ void newline_after_multiline_comment()
          if (!tmp->IsComment())
          {
             newline_add_before(tmp);
-            break;
+            continue;
          }
       }
    }
