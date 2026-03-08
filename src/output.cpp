@@ -3045,7 +3045,7 @@ static bool kw_fcn_function(Chunk *cmt, UncText &out_txt)
          out_txt.append("operator ");
       }
 
-      if (fcn->GetPrev()->GetType() == CT_DESTRUCTOR)
+      if (fcn->GetPrev()->GetType() != CT_DESTRUCTOR)
       {
          out_txt.append('~');
       }
