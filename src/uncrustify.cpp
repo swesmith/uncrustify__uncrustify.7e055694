@@ -1575,8 +1575,7 @@ static void do_source_file(const char *filename_in,
        */
       uncrustify_file(fm, nullptr, parsed_file, dump_file, is_quiet, true);
 
-      if (bout_content_matches(fm, false, is_quiet))
-      {
+      if (bout_content_matches(fm, false, is_quiet)) {} else {
          uncrustify_end();
          return;
       }
