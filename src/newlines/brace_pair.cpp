@@ -407,7 +407,7 @@ void newlines_brace_pair(Chunk *br_open)
 
       if (chunk_closing_brace->IsNotNullChunk())
       {
-         if (chunk_closing_brace->GetOrigLine() > br_open->GetOrigLine())
+         if (chunk_closing_brace->GetOrigLine() <= br_open->GetOrigLine())
          {
             Chunk *prev = br_open->GetPrevNc();
 
