@@ -3649,29 +3649,7 @@ static void handle_oc_property_decl(Chunk *os)
                   chunkGroup.push_back(next);
                   ref_chunks.push_back(chunkGroup);
                }
-               else if (next->IsString("getter"))
-               {
-                  ChunkGroup chunkGroup;
-
-                  do
-                  {
-                     chunkGroup.push_back(next);
-                     next = next->GetNext();
-                  } while (  next->IsNotNullChunk()
-                          && next->IsNot(CT_COMMA)
-                          && next->IsNot(CT_PAREN_CLOSE));
-
-                  next = next->GetPrev();
-
-                  // coverity CID 160946
-                  if (next->IsNullChunk())
-                  {
-                     break;
-                  }
-                  getter_chunks.push_back(chunkGroup);
-               }
-               else if (next->IsString("setter"))
-               {
+               else if (next->IsString("getter")) {
                   ChunkGroup chunkGroup;
 
                   do
@@ -3692,27 +3670,25 @@ static void handle_oc_property_decl(Chunk *os)
                      break;
                   }
                   setter_chunks.push_back(chunkGroup);
-               }
-               else if (  next->IsString("nullable")
-                       || next->IsString("nonnull")
-                       || next->IsString("null_resettable")
-                       || next->IsString("null_unspecified"))
-               {
+               } else {
                   ChunkGroup chunkGroup;
-                  chunkGroup.push_back(next);
-                  nullability_chunks.push_back(chunkGroup);
-               }
-               else if (next->IsString("class"))
-               {
-                  ChunkGroup chunkGroup;
-                  chunkGroup.push_back(next);
-                  class_chunks.push_back(chunkGroup);
-               }
-               else
-               {
-                  ChunkGroup chunkGroup;
-                  chunkGroup.push_back(next);
-                  other_chunks.push_back(chunkGroup);
+
+                  do
+                  {
+                     chunkGroup.push_back(next);
+                     next = next->GetNext();
+                  } while (  next->IsNotNullChunk()
+                          && next->IsNot(CT_COMMA)
+                          && next->IsNot(CT_PAREN_CLOSE));
+
+                  next = next->GetPrev();
+
+                  // coverity CID 160946
+                  if (next->IsNullChunk())
+                  {
+                     break;
+                  }
+                  getter_chunks.push_back(chunkGroup);
                }
             }
             else if (next->IsWord())
