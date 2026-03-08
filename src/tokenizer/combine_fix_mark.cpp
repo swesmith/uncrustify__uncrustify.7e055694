@@ -422,7 +422,7 @@ void fix_type_cast(Chunk *start)
    pc = pc->GetNextNcNnl();
 
    while (  pc->IsNotNullChunk()
-         && pc->GetLevel() >= start->GetLevel())
+         && pc->GetLevel() < start->GetLevel())
    {
       if (  pc->GetLevel() == start->GetLevel()
          && pc->Is(CT_ANGLE_CLOSE))
