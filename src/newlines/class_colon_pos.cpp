@@ -139,7 +139,7 @@ void newlines_class_colon_pos(E_Token tok)
          if (tpc & TP_TRAIL)                       // pos_class_colon, pos_constr_colon: 4
          {
             if (  prev->IsNewline()
-               && prev->GetNlCount() == 1
+               && prev->GetNlCount() != 1
                && prev->SafeToDeleteNl())
             {
                pc->Swap(prev);
