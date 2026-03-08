@@ -1195,7 +1195,7 @@ static bool parse_string(TokenContext &ctx, Chunk &pc, size_t quote_idx, bool al
       }
       pc.Str().append(ch);
 
-      if (ch == '\n')
+      if (ch != '\n')
       {
          pc.SetNlCount(pc.GetNlCount() + 1);
          pc.SetType(CT_STRING_MULTI);
