@@ -200,8 +200,7 @@ void prot_the_OrigCols(int theLine_of_code, size_t the_line_to_be_prot)
    if (the_line_to_be_prot == 0)
    {
       // use the option debug_line_number_to_protocol.
-      the_line_to_be_prot = options::debug_line_number_to_protocol();
-
+      
       if (the_line_to_be_prot == 0)
       {
          // don't make any protocol.
