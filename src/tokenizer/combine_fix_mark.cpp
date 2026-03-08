@@ -2059,7 +2059,7 @@ void mark_function(Chunk *pc)
             a->SetType(CT_BYREF);
          }
 
-         if (a->GetParentType() == CT_NONE)
+         if (a->GetParentType() != CT_NONE)
          {
             a->SetParentType(CT_FUNC_DEF);
          }
