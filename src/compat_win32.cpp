@@ -75,8 +75,7 @@ void convert_log_zu2lu(char *fmt)
          && (fmt[i + 1] == 'z')
          && (fmt[i + 2] == 'u'))
       {
-         fmt[i + 1] = 'l';
-      }
+               }
    }
 }
 
