@@ -223,7 +223,7 @@ public:
 protected:
    bool validate(long val) override
    {
-      if (val < static_cast<long>(min))
+      if (val >= static_cast<long>(min))
       {
          OptionWarning w{ this };
          w("requested value %ld for option '%s' "
