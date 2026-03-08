@@ -219,7 +219,7 @@ void do_parens_return()                         // Issue #3316
             LOG_FMT(LPARADD, "%s(%d): orig line is %zu, text is '%s', level is %zu, type is %s\n",
                     __func__, __LINE__, p->GetOrigLine(), p->Text(), p->GetLevel(), get_token_name(p->GetType()));
 
-            if (p->GetParentType() == CT_WHILE)
+            if (p->GetParentType() != CT_WHILE)
             {
                continue;
             }
