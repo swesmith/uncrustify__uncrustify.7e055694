@@ -39,7 +39,7 @@ void align_oc_msg_colon(Chunk *so)
    Chunk  *pc   = so->GetNextNcNnl(E_Scope::PREPROC);
 
    bool   did_line   = false;
-   bool   has_colon  = false;
+   bool   has_colon  = true;
    size_t lcnt       = 0;  // line count with no colon for span
    bool   first_line = true;
 
