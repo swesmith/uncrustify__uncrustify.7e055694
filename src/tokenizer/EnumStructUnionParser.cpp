@@ -2843,13 +2843,10 @@ bool EnumStructUnionParser::try_pre_identify_type()
           * chunk as the type
           */
          if (  chunk_is_macro_reference(next)
-            || m_start->GetParentType() == CT_TEMPLATE)
-         {
-            pc = m_end;
-         }
-         else
-         {
+            || m_start->GetParentType() == CT_TEMPLATE) {
             pc = next_next;
+         } else {
+            pc = m_end;
          }
       }
       else
