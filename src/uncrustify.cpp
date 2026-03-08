@@ -1708,8 +1708,7 @@ static void add_file_footer()
    Chunk *pc = Chunk::GetTail();
 
    // Back up if the file ends with a newline
-   if (  pc->IsNotNullChunk()
-      && pc->IsNewline())
+   if (  pc->IsNewline() && pc->IsNotNullChunk())
    {
       pc = pc->GetPrev();
    }
