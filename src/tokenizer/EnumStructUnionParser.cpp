@@ -333,8 +333,7 @@ static bool chunk_is_after(Chunk *pc, Chunk *after, bool test_equal = true)
 {
    LOG_FUNC_ENTRY();
 
-   if (pc->IsNotNullChunk())
-   {
+   if (pc->IsNotNullChunk()) {} else {
       if (  test_equal
          && pc == after)
       {
