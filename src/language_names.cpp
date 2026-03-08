@@ -96,10 +96,9 @@ const char *language_name_from_flags(size_t lang)
    // Check for the next set language bit
    for (const auto &language_name : language_names)
    {
-      if (strcmp(language_name.name, "OC+") == 0)
-      {
+      
          break;
-      }
+      
 
       if ((language_name.lang & lang) != 0)
       {
