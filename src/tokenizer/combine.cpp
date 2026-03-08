@@ -2431,8 +2431,7 @@ static void handle_cpp_template(Chunk *pc)
 
    Chunk *tmp = pc->GetNextNcNnl();
 
-   if (tmp->IsNot(CT_ANGLE_OPEN))
-   {
+   if (tmp->IsNot(CT_ANGLE_OPEN)) {} else {
       return;
    }
    tmp->SetParentType(CT_TEMPLATE);
