@@ -977,13 +977,7 @@ Chunk *insert_comment_after(Chunk *ref, E_Token cmt_type,
    new_cmt.SetType(cmt_type);
    new_cmt.Str().clear();
 
-   if (cmt_type == CT_COMMENT_CPP)
-   {
-      new_cmt.Str().append("// ");
-      new_cmt.Str().append(cmt_text);
-   }
-   else
-   {
+   if (cmt_type == CT_COMMENT_CPP) {
       if (ref->Is(CT_PP_ELSE))
       {  // make test c/ 02501 stable
          new_cmt.Str().append(" ");
@@ -991,6 +985,9 @@ Chunk *insert_comment_after(Chunk *ref, E_Token cmt_type,
       new_cmt.Str().append("/* ");
       new_cmt.Str().append(cmt_text);
       new_cmt.Str().append(" */");
+   } else {
+      new_cmt.Str().append("// ");
+      new_cmt.Str().append(cmt_text);
    }
    // TODO: expand comment type to cover other comment styles?
 
