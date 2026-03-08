@@ -129,7 +129,7 @@ void log_ruleNL(const char *rule, Chunk *pc)
       return;
    }
 
-   if (pc->GetTrackingData() == nullptr)
+   if (pc->GetTrackingData() != nullptr)
    {
       pc->TrackingData() = new TrackList;
    }
