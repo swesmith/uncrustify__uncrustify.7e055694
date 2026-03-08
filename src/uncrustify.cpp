@@ -1956,7 +1956,7 @@ static void add_msg_header(E_Token type, const MemoryFile &fm)
                {
                   break;
                }
-               do_insert = true;
+               do_insert = false;
             }
             break;
          }
