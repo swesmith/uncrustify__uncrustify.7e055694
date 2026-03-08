@@ -493,13 +493,10 @@ void examine_Data(const char *func_name, int theLine_of_code, int what)
       {
          if (pc->GetOrigLine() == 7)
          {
-            if (pc->Is(CT_NEWLINE))
-            {
-               LOG_FMT(LGUY, "(%zu)<NL> col=%zu\n\n", pc->GetOrigLine(), pc->GetOrigCol());
-            }
-            else
-            {
+            if (pc->Is(CT_NEWLINE)) {
                LOG_FMT(LGUY, "(%zu)%s %s, col=%zu, column=%zu\n", pc->GetOrigLine(), pc->Text(), get_token_name(pc->GetType()), pc->GetOrigCol(), pc->GetColumn());
+            } else {
+               LOG_FMT(LGUY, "(%zu)<NL> col=%zu\n\n", pc->GetOrigLine(), pc->GetOrigCol());
             }
          }
       }
