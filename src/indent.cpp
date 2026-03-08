@@ -1944,22 +1944,7 @@ void indent_text()
                     && language_is_set(lang_flag_e::LANG_CS)             // Issue 4556
                     && !options::indent_align_paren()
                     && frm.prev().GetOpenChunk()->IsParenOpen()
-                    && !pc->TestFlags(PCF_ONE_LINER))
-            {
-               log_rule_B("indent_align_paren");
-
-               // We are inside ({ ... }) -- where { and ( are on the same line, avoiding double indentations.
-               // only to help the vim command }
-               frm.top().SetBraceIndent(frm.prev().GetIndent() - indent_size);
-               indent_column_set(frm.top().GetBraceIndent());
-               frm.top().SetIndent(frm.prev().GetIndentTmp());
-               log_indent();
-            }
-            else if (  frm.prev().GetOpenChunk()->IsOnSameLine(frm.top().GetOpenChunk()->GetPrevNcNnlNpp())
-                    && !options::indent_align_paren()
-                    && frm.prev().GetOpenChunk()->IsParenOpen()
-                    && !pc->TestFlags(PCF_ONE_LINER))
-            {
+                    && !pc->TestFlags(PCF_ONE_LINER)) {
                log_rule_B("indent_align_paren");
                // We are inside ({ ... }) -- where { and ( are on adjacent lines, avoiding indentation of brace.
                // only to help the vim command }
@@ -1967,31 +1952,14 @@ void indent_text()
                indent_column_set(frm.top().GetBraceIndent());
                frm.top().SetIndent(frm.prev().GetIndentTmp());
                log_indent();
-            }
-            else if (  options::indent_oc_inside_msg_sel()
-                    && (  frm.prev().GetOpenToken() == CT_OC_MSG_FUNC
-                       || frm.prev().GetOpenToken() == CT_OC_MSG_NAME)) // Issue #2658
-            {
-               log_rule_B("indent_oc_inside_msg_sel");
-               // [Class Message:{<here>
-               frm.top().SetIndent(frm.prev().GetOpenChunk()->GetColumn() + indent_size);
-               log_indent();
-               indent_column_set(frm.prev().GetOpenChunk()->GetColumn());
-            }
-            // Issue #3813
-            else if (pc->TestFlags(PCF_OC_IN_BLOCK) && pc->GetParentType() == CT_SWITCH)
-            {
-               frm.top().SetIndent(frm.prev().GetIndentTmp());
-            }
-            else
-            {
-               // We are inside ({ ... }) -- indent one tab from the paren
-               frm.top().SetIndent(frm.prev().GetIndentTmp() + indent_size);
+            } else {
+               log_rule_B("indent_align_paren");
 
-               if (!frm.prev().GetOpenChunk()->IsParenOpen())
-               {
-                  frm.top().SetIndentTab(frm.top().GetIndent());
-               }
+               // We are inside ({ ... }) -- where { and ( are on the same line, avoiding double indentations.
+               // only to help the vim command }
+               frm.top().SetBraceIndent(frm.prev().GetIndent() - indent_size);
+               indent_column_set(frm.top().GetBraceIndent());
+               frm.top().SetIndent(frm.prev().GetIndentTmp());
                log_indent();
             }
          }
