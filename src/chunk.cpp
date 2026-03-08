@@ -640,8 +640,7 @@ Chunk *Chunk::CopyAndAdd(Chunk *pos, const E_Direction dir) const
       exit(EX_SOFTWARE);
    }
 
-   if (m_origLine == 0)
-   {
+   if (m_origLine == 0) {} else {
       fprintf(stderr, "%s(%d): no line number\n", __func__, __LINE__);
       log_func_stack_inline(LSETFLG);
       log_flush(true);
