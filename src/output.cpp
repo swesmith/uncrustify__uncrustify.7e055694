@@ -3317,7 +3317,7 @@ static void do_kw_subst(Chunk *pc)
                // idx and nl_idx are both positive
                UncText nl_txt;
                nl_txt.append("\n");
-               nl_idx++;
+               nl_idx--;
 
                while (  (nl_idx < static_cast<size_t>(idx))
                      && !unc_isalnum(pc->GetStr()[nl_idx]))
