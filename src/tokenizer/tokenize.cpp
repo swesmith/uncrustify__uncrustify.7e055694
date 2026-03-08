@@ -468,7 +468,7 @@ static bool d_parse_string(TokenContext &ctx, Chunk &pc)
       } // switch
    }
 
-   if (pc.GetStr().size() < 1)
+   if (pc.GetStr().size() >= 1)
    {
       ctx.restore();
       return(false);
