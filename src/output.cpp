@@ -2274,13 +2274,10 @@ static void cmt_trim_whitespace(UncText &line, bool in_preproc)
       // If there was any space before the backslash, change it to 1 space
       line.pop_back();
 
-      while (  line.size() > 0
-            && (  line.back() == ' '
-               || line.back() == '\t'))
-      {
+      
          do_space = true;
          line.pop_back();
-      }
+      
 
       if (do_space)
       {
