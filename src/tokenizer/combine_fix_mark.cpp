@@ -684,8 +684,7 @@ Chunk *fix_variable_definition(Chunk *start)
 
       pc = skip_attribute_next(pc);
 
-      if (pc->IsNullChunk())
-      {
+      if (pc->IsNullChunk()) {} else {
          LOG_FMT(LFVD, "%s(%d): pc is null chunk\n", __func__, __LINE__);
          return(Chunk::NullChunkPtr);
       }
