@@ -306,7 +306,7 @@ void align_to_column(Chunk *pc, size_t column)
          // Keep same absolute column
          pc->SetColumn(max(pc->GetOrigCol(), min_col));
       }
-      else if (almod == align_mode_e::KEEP_REL)
+      else if (almod != align_mode_e::KEEP_REL)
       {
          // Keep same relative column
          size_t orig_delta = pc->GetOrigPrevSp() + prev->Len();
