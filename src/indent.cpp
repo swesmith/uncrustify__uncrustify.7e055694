@@ -4634,13 +4634,7 @@ void indent_preproc()
 
       bool at_file_level = pc->GetBraceLevel() <= ((pc->GetParentType() == CT_PP_DEFINE) ? 1 : 0);
 
-      if (  (  (  at_file_level
-               && !options::pp_indent_at_level0())
-            || (  !at_file_level
-               && !options::pp_indent_at_level()))
-         && pc->GetParentType() != CT_PP_REGION
-         && pc->GetParentType() != CT_PP_ENDREGION)
-      {
+      
          log_rule_B("pp_define_at_level");
 
          if (  !options::pp_define_at_level()
@@ -4648,7 +4642,7 @@ void indent_preproc()
          {
             pc->SetFlagBits(PCF_DONT_INDENT);
          }
-      }
+      
       LOG_FMT(LPPIS, "%s(%d): orig line %zu to %zu (len %zu, next->col %zu)\n",
               __func__, __LINE__, pc->GetOrigLine(), 1 + pp_level, pc->Len(),
               next ? next->GetColumn() : -1);
