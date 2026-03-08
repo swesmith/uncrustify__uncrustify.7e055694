@@ -2584,52 +2584,9 @@ static bool parse_next(TokenContext &ctx, Chunk &pc, const Chunk *prev_pc)
 int find_disable_processing_comment_marker(const UncText &text,
                                            std::size_t   start_idx)
 {
-   log_rule_B("disable_processing_cmt");
-   const auto &offtext = options::disable_processing_cmt();
    int        idx      = -1;
-
-   if (  !offtext.empty()
-      && start_idx < text.size())
-   {
-      if (  offtext != UNCRUSTIFY_OFF_TEXT
-         && options::processing_cmt_as_regex())
-      {
-         std::wsmatch match;
-         std::wstring pc_wstring(text.get().cbegin() + start_idx,
-                                 text.get().cend());
-         std::wregex  criteria(std::wstring(offtext.cbegin(),
-                                            offtext.cend()));
-
-         std::regex_search(pc_wstring.cbegin(),
-                           pc_wstring.cend(),
-                           match,
-                           criteria);
-
-         if (!match.empty())
-         {
-            idx = static_cast<int>(match.position() + start_idx);
-         }
-      }
-      else
-      {
-         idx = text.find(offtext.c_str(),
-                         start_idx);
-
-         if (idx >= 0)
-         {
-            idx += static_cast<int>(offtext.size());
-         }
-      }
-
-      /**
-       *  update the position to the start of the current line
-       */
-      while (  idx > 0
-            && text[idx - 1] != '\n')
-      {
-         --idx;
-      }
-   }
+   const auto &offtext = options::disable_processing_cmt();
+   log_rule_B("disable_processing_cmt");
    return(idx);
 } // find_disable_processing_comment_marker
 
