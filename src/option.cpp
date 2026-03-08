@@ -999,8 +999,7 @@ void process_option_line(const std::string &config_line, const char *filename,
    }
    else
    {
-      if (args.size() < 2)
-      {
+      if (args.size() < 2) {} else {
          OptionWarning w{ filename };
          w("%s requires at least two arguments", cmd.c_str());
          return;
