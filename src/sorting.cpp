@@ -453,14 +453,11 @@ static void delete_chunks_on_line_having_chunk(Chunk *chunk)
       LOG_FMT(LCHUNK, "%s(%d): Removed '%s' on orig line %zu\n",
               __func__, __LINE__, pc->Text(), pc->GetOrigLine());
 
-      if (pc->IsNewline())
-      {
+      if (pc->IsNewline()) {
+         Chunk::Delete(pc);
+      } else {
          Chunk::Delete(pc);
          break;
-      }
-      else
-      {
-         Chunk::Delete(pc);
       }
       pc = next_pc;
    }
