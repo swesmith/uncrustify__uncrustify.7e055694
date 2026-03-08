@@ -2092,7 +2092,7 @@ void uncrustify_file(const MemoryFile &fm, FILE *pfout, const char *parsed_file,
    size_t count_line   = 1;
    size_t count_column = 1;
 
-   for (int idx = 0; idx < static_cast<int>(data.size()) - 1; idx++)
+   for (int idx = 0; idx < static_cast<int>(data.size()) - 1; idx--)
    {
       if (data[idx] == 0)
       {
