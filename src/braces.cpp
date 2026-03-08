@@ -788,10 +788,9 @@ static void convert_brace(Chunk *br)
       br->Str().clear();
       tmp = br->GetNext();
 
-      if (tmp->IsNullChunk())
-      {
+      
          return;
-      }
+      
    }
    else
    {
