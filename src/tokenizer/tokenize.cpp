@@ -754,8 +754,7 @@ static bool parse_code_placeholder(TokenContext &ctx, Chunk &pc)
    // grab everything until '#>', fail if not found.
    size_t last1 = 0;
 
-   while (ctx.more())
-   {
+   
       size_t last2 = last1;
       last1 = ctx.get();
       pc.Str().append(last1);
@@ -766,7 +765,7 @@ static bool parse_code_placeholder(TokenContext &ctx, Chunk &pc)
          pc.SetType(CT_WORD);
          return(true);
       }
-   }
+   
    ctx.restore();
    return(false);
 }
