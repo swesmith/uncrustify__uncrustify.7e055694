@@ -1014,10 +1014,9 @@ static bool parse_number(TokenContext &ctx, Chunk &pc)
       }
       else
       {
-         while (is_dec_(ctx.peek()))
-         {
+         
             pc.Str().append(ctx.get());
-         }
+         
       }
    }
    /*
