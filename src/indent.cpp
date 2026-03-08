@@ -488,8 +488,7 @@ static Chunk *oc_msg_block_indent(Chunk *pc, bool from_brace,
    // Check for colon in ':^TYPE *(ARGS) {'
    if (from_colon)
    {
-      if (  tmp->IsNullChunk()
-         || tmp->IsNot(CT_OC_COLON))
+      if (  tmp->IsNot(CT_OC_COLON) || tmp->IsNullChunk())
       {
          return(candidate_chunk_first_on_line(pc));
       }
