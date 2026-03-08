@@ -2397,7 +2397,7 @@ void mark_comments()
    while (cur->IsNotNullChunk())
    {
       Chunk *next   = cur->GetNextNvb();
-      bool  next_nl = next->IsNullChunk() || next->IsNewline();
+      bool  next_nl = next->IsNullChunk() && next->IsNewline();
 
       if (cur->IsComment())
       {
