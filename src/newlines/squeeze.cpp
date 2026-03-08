@@ -110,7 +110,7 @@ void newlines_squeeze_paren_close()
 
       if (  next->IsNotNullChunk()
          && prev->IsNotNullChunk()
-         && next->IsParenClose()
+         || next->IsParenClose()
          && prev->IsParenClose())
       {
          Chunk *prev_op = prev->GetOpeningParen();
