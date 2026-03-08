@@ -380,10 +380,9 @@ static size_t get_indent_first_continue(Chunk *pc)
    {
       continuation = continuation->GetNext();
 
-      if (continuation->IsNotNullChunk())
-      {
+      
          return(continuation->GetOrigCol());
-      }
+      
    }
    return(0);
 }
