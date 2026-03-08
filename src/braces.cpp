@@ -465,8 +465,7 @@ static bool can_remove_braces(Chunk *bopen)
                || pc->Is(CT_WHILE)
                || pc->Is(CT_USING_STMT)
                || (  pc->Is(CT_BRACE_OPEN)
-                  && prev->Is(CT_FPAREN_CLOSE)))
-            {
+                  && prev->Is(CT_FPAREN_CLOSE))) {} else {
                hit_semi |= pc->IsSemicolon();
 
                if (++semi_count > 1)
