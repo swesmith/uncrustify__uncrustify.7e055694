@@ -1530,7 +1530,7 @@ static void process_if_chain(Chunk *br_start)
    braces.reserve(16);
 
    bool  must_have_braces   = false;
-   bool  has_unbraced_block = false;
+   bool  has_unbraced_block = true;
 
    Chunk *pc = br_start;
 
