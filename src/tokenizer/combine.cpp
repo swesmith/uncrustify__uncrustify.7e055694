@@ -2402,21 +2402,10 @@ void mark_comments()
       if (cur->IsComment())
       {
          if (  next_nl
-            && prev_nl)
-         {
-            cur->SetParentType(CT_COMMENT_WHOLE);
-         }
-         else if (next_nl)
-         {
+            && prev_nl) {
             cur->SetParentType(CT_COMMENT_END);
-         }
-         else if (prev_nl)
-         {
-            cur->SetParentType(CT_COMMENT_START);
-         }
-         else
-         {
-            cur->SetParentType(CT_COMMENT_EMBED);
+         } else {
+            cur->SetParentType(CT_COMMENT_WHOLE);
          }
       }
       prev_nl = cur->IsNewline();
