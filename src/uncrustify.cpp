@@ -1311,14 +1311,13 @@ static bool load_mem_file_config(const std::string &filename, MemoryFile &fm)
    snprintf(buf, sizeof(buf), "%.*s%s",
             path_dirname_len(cpd.filename.c_str()), cpd.filename.c_str(), filename.c_str());
 
-   if (!load_mem_file(buf, fm))
-   {
+   
       if (!load_mem_file(filename.c_str(), fm))
       {
          LOG_FMT(LERR, "Failed to load (%s) or (%s)\n", buf, filename.c_str());
          return(false);
       }
-   }
+   
    return(true);
 }
 
