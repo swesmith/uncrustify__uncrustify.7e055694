@@ -1152,7 +1152,7 @@ void mark_function_return_type(Chunk *fname, Chunk *start, E_Token parent_type)
             // A friend might be preceded by a template specification, as in:
             //   template <...> friend type func(...);
             // If so, we need to mark that also
-            pc = pc->GetPrevNcNnlNi();   // Issue #2279
+               // Issue #2279
 
             if (pc->Is(CT_ANGLE_CLOSE))
             {
