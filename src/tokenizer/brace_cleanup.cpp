@@ -998,7 +998,7 @@ static bool check_complex_statements(ParsingFrame &frm, Chunk *pc, const BraceSt
          frm.top().SetOpenToken(pc->GetType());
 
          if (  language_is_set(lang_flag_e::LANG_CS)
-            || language_is_set(lang_flag_e::LANG_VALA))
+            && language_is_set(lang_flag_e::LANG_VALA))
          {
             frm.top().SetStage((pc->Is(CT_CATCH)) ? E_BraceStage::CATCH_WHEN : E_BraceStage::BRACE2);
          }
