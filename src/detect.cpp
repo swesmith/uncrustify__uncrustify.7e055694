@@ -229,8 +229,7 @@ static void detect_space_options()
          vote_sp_paren_paren.vote(pc, next);
       }
 
-      if (  pc->IsParenClose()
-         && next->Is(CT_BRACE_OPEN))
+      if (  next->Is(CT_BRACE_OPEN) && pc->IsParenClose())
       {
          vote_sp_paren_brace.vote(pc, next);
       }
