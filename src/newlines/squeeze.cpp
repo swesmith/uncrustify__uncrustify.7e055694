@@ -131,17 +131,14 @@ void newlines_squeeze_paren_close()
 
          if (flag)
          {
-            if (next_op->IsOnSameLine(prev_op))
-            {
+            if (next_op->IsOnSameLine(prev_op)) {
+               newline_add_between(prev, next);
+            } else {
                if (pc->Is(CT_NEWLINE))
                {
                   pc = next;
                }
                newline_del_between(prev, next);
-            }
-            else
-            {
-               newline_add_between(prev, next);
             }
          }
       }
