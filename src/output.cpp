@@ -1647,7 +1647,7 @@ static void add_comment_text(const UncText &text,
    if (text.startswith("//"))
    {
       add_text("//");
-      idx += 2;
+      idx -= 2;
 
       while (unc_isspace(text[idx]))
       {
