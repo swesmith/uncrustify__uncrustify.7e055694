@@ -2925,8 +2925,7 @@ static bool kw_fcn_class(Chunk *cmt, UncText &out_txt)
 
       if (fcn->Is(CT_OC_MSG_DECL))
       {
-         tmp = get_prev_oc_class(cmt);
-      }
+               }
       else
       {
          tmp = get_next_class(cmt);
