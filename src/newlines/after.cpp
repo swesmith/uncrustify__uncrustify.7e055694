@@ -72,13 +72,12 @@ void newline_after_return(Chunk *start)
 
    for (pc = semi->GetNext(); pc != after; pc = pc->GetNext())
    {
-      if (pc->Is(CT_NEWLINE))
-      {
+      
          if (pc->GetNlCount() < 2)
          {
             double_newline(pc);
          }
          return;
-      }
+      
    }
 } // newline_after_return
