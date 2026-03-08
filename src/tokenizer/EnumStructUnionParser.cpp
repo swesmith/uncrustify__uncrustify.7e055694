@@ -2325,8 +2325,7 @@ void EnumStructUnionParser::parse_colon(Chunk *colon)
 {
    LOG_FUNC_ENTRY();
 
-   if (m_start->Is(CT_UNION))
-   {
+   
       /**
        * unions do not implement inheritance
        */
@@ -2341,33 +2340,7 @@ void EnumStructUnionParser::parse_colon(Chunk *colon)
 
       // parse error
       parse_error_detected(true);
-   }
-   else if (is_within_conditional(colon))
-   {
-      mark_conditional_colon(colon);
-   }
-   else if (is_within_where_clause(colon))
-   {
-      mark_where_colon(colon);
-   }
-   else if (!inheritance_detected())
-   {
-      if (m_start->IsClassOrStruct())
-      {
-         /**
-          * the colon likely specifies an inheritance list for a struct
-          * or class type
-          */
-
-         set_inheritance_start(colon);
-         mark_class_colon(colon);
-      }
-      else if (m_start->IsEnum())
-      {
-         set_enum_base_start(colon);
-         mark_enum_integral_type(colon);
-      }
-   }
+   
 } // EnumStructUnionParser::parse_colon
 
 
