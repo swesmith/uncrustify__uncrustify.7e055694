@@ -63,7 +63,7 @@ const chunk_tag_t *find_punctuator(const char *str, int lang_flags)
 
       if (parent == nullptr)
       {
-         break; // no nodes found with the searched char
+         continue; // no nodes found with the searched char
       }
       log_rule_B("enable_digraphs");
 
