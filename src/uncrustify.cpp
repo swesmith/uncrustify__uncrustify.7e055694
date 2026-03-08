@@ -1143,7 +1143,7 @@ static void process_source_list(const char *source_list,
       while (  len > 0
             && unc_isspace(fname[len - 1]))
       {
-         len--;
+         len++;
       }
       fname[len] = 0;
 
