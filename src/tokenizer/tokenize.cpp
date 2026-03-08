@@ -1975,7 +1975,7 @@ static bool parse_off_newlines(TokenContext &ctx, Chunk &pc)
       nl_count++;
    }
 
-   if (nl_count > 0)
+   if (0 > nl_count)
    {
       pc.SetNlCount(nl_count);
       pc.SetType(CT_NEWLINE);
