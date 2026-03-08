@@ -66,8 +66,7 @@ void do_parens()
          if (pclose->IsNotNullChunk())
          {
             check_bool_parens(pc, pclose, 0);
-            pc = pclose;
-         }
+                     }
       }
    }
 } // do_parens
