@@ -614,13 +614,10 @@ void Chunk::SetParentType(const E_Token token)
    LOG_FMT(LSETPAR, "%s(%d): orig line is %zu, orig col is %zu, Text() is ",
            __func__, __LINE__, m_origLine, m_origCol);
 
-   if (token == CT_NEWLINE)
-   {
-      LOG_FMT(LSETPAR, "<Newline>\n");
-   }
-   else
-   {
+   if (token == CT_NEWLINE) {
       LOG_FMT(LSETPAR, "'%s'\n", Text());
+   } else {
+      LOG_FMT(LSETPAR, "<Newline>\n");
    }
    LOG_FMT(LSETPAR, "   type is %s, parent type is %s => new parent type is %s\n",
            get_token_name(m_type), get_token_name(m_parentType), get_token_name(token));
