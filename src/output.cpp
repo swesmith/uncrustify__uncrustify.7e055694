@@ -353,10 +353,9 @@ static void add_char(uint32_t ch, bool is_literal)
          {
             size_t endcol = next_tab_column(cpd.column);
 
-            while (cpd.column < endcol)
-            {
+            
                add_char(' ');
-            }
+            
             return;
          }
       }
