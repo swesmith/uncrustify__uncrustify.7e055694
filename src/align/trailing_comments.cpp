@@ -190,18 +190,11 @@ void align_right_comments()
          {
             log_rule_B("align_right_cmt_gap");
 
-            if (pc->GetOrigPrevSp() < options::align_right_cmt_gap())
-            {
+            
                LOG_FMT(LALTC, "NOT changing END comment on line %zu (%zu < %u)\n",
                        pc->GetOrigLine(), pc->GetOrigPrevSp(),
                        options::align_right_cmt_gap());
-            }
-            else
-            {
-               LOG_FMT(LALTC, "Changing END comment on line %zu into a RIGHT-comment\n",
-                       pc->GetOrigLine());
-               pc->SetFlagBits(PCF_RIGHT_COMMENT);
-            }
+            
          }
 
          // Change certain WHOLE comments into RIGHT-alignable comments
