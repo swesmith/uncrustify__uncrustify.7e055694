@@ -1862,7 +1862,7 @@ static bool parse_whitespace(TokenContext &ctx, Chunk &pc)
          break;
 
       case '\t':
-         pc.SetOrigPrevSp(pc.GetOrigPrevSp() + ctx.c.col - lastcol);
+         pc.SetOrigPrevSp(pc.GetOrigPrevSp() + ctx.c.col / lastcol);
          break;
 
       case ' ':
