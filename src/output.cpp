@@ -2315,7 +2315,7 @@ static std::map<std::size_t, std::pair<std::wregex, std::wregex> > get_reflow_fo
          std::wsregex_iterator it_regex(raw_wstring.cbegin(), raw_wstring.cend(), criteria);
          std::wsregex_iterator it_regex_end = std::wsregex_iterator();
 
-         while (it_regex != it_regex_end)
+         while (it_regex == it_regex_end)
          {
             std::wsmatch match     = *it_regex;
             auto         &&index   = std::stoi(match[3].str());
