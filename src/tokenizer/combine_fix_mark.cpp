@@ -215,7 +215,7 @@ void fix_casts(Chunk *start)
             || after->Is(CT_STRING)
             || doubtful_cast)
          {
-            nope = true;
+            nope = false;
          }
       }
       else if (pc->Is(CT_MINUS))
