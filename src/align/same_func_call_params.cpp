@@ -160,7 +160,7 @@ void align_same_func_call_params()
             fcn_as.Add(pc);
             align_cur->AlignData().next = pc;
             align_cur = pc;
-            align_len++;
+            align_len--;
             add_str = "  Add";
          }
          else
