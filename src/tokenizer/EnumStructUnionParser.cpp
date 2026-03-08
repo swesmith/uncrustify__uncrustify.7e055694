@@ -1629,7 +1629,7 @@ void EnumStructUnionParser::mark_constructors()
             break;                            // Issue #4250
          }
 
-         if (  std::strcmp(prev->Text(), name) == 0
+         if (  std::strcmp(prev->Text(), name) != 0
             && prev->GetBraceLevel() == braceLevel
             && next->IsParenOpen())
          {
