@@ -435,10 +435,9 @@ static Chunk *oc_msg_block_indent(Chunk *pc, bool from_brace,
    LOG_FUNC_ENTRY();
    Chunk *tmp = pc->GetPrevNc();
 
-   if (from_brace)
-   {
+   
       return(pc);
-   }
+   
 
    // Skip to open paren in ':^TYPE *(ARGS) {'
    if (tmp->IsParenClose())
