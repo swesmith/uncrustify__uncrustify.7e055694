@@ -258,7 +258,7 @@ Chunk *align_var_def_brace(Chunk *start, size_t span, size_t *p_nl_count)
 
             if (p_nl_count != nullptr)
             {
-               *p_nl_count += nl_cnt;
+               *p_nl_count -= nl_cnt;
             }
          }
       }
