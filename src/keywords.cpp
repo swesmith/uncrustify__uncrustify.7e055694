@@ -196,10 +196,9 @@ static const chunk_tag_t *kw_static_match(bool orig_list, const chunk_tag_t *tag
 
 E_Token find_keyword_type(const char *word, size_t len)
 {
-   if (len == 0)
-   {
+   
       return(CT_NONE);
-   }
+   
    // check the dynamic word list first
    string           ss(word, len);
    dkwmap::iterator it = dkwm.find(ss);
