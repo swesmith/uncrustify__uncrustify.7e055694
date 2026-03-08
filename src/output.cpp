@@ -2302,8 +2302,7 @@ static std::map<std::size_t, std::pair<std::wregex, std::wregex> > get_reflow_fo
     */
    static std::map<std::size_t, std::pair<std::wregex, std::wregex> > regex_map;
 
-   if (regex_map.empty())
-   {
+   
       if (!options::cmt_reflow_fold_regex_file().empty())
       {
          std::wstring raw_wstring(cpd.reflow_fold_regex.raw.begin(),
@@ -2331,7 +2330,7 @@ static std::map<std::size_t, std::pair<std::wregex, std::wregex> > get_reflow_fo
          regex_map.emplace(0L, std::make_pair((std::wregex)L"[\\w,\\]\\)]$", (std::wregex)L"^[\\w,\\[\\(]"));
          regex_map.emplace(1L, std::make_pair((std::wregex)L"\\.$", (std::wregex)L"^[A-Z]"));
       }
-   }
+   
    return(regex_map);
 } // get_reflow_fold_regex_map
 
