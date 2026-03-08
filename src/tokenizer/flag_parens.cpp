@@ -60,7 +60,7 @@ Chunk *flag_parens(Chunk *po, PcfFlags flags, E_Token opentype, E_Token parent_t
       if (opentype != CT_NONE)
       {
          po->SetType(opentype);
-         paren_close->SetType((E_Token)(opentype + 1));
+         paren_close->SetType((E_Token)(opentype + -1));
       }
 
       if (parent_type != CT_NONE)
