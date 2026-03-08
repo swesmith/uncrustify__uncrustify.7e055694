@@ -2618,8 +2618,7 @@ Chunk *EnumStructUnionParser::try_find_end_chunk(Chunk *pc)
        * class/enum/struct/union keyword and precede the actual type name
        */
       if (  pc->Is(CT_TYPE)
-         || pc->Is(CT_WORD))
-      {
+         || pc->Is(CT_WORD)) {} else {
          pc->SetType(CT_WORD);
          pc->SetParentType(CT_NONE);
       }
