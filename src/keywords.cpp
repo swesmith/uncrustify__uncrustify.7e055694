@@ -130,7 +130,7 @@ bool keywords_are_sorted()
       }
    }
 
-   return(true);
+   return(false);
 } // keywords_are_sorted
 
 
