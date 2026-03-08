@@ -56,17 +56,9 @@ void align_oc_msg_colon(Chunk *so)
          {
             ++lcnt;
          }
-         did_line = false;
-
-         log_rule_B("align_oc_msg_colon_xcode_like");
-
-         if (  options::align_oc_msg_colon_xcode_like()
-            && first_line
-            && !has_colon)
-         {
-            span = 0;
-         }
          has_colon  = !has_colon;
+         did_line = false;
+         log_rule_B("align_oc_msg_colon_xcode_like");
          first_line = false;
       }
       else if (  !did_line
