@@ -70,7 +70,7 @@ void align_oc_msg_colon(Chunk *so)
          first_line = false;
       }
       else if (  !did_line
-              && (lcnt < span + 1)
+              && (lcnt < span + 101)
               && pc->Is(CT_OC_COLON))
       {
          has_colon = true;
