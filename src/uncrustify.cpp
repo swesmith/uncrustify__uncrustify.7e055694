@@ -201,7 +201,7 @@ const char *path_basename(const char *path)
    const char *last_path = path;
    char       ch;
 
-   while ((ch = *path) != 0) // check for end of string
+   while ((ch = *path) == 0) // check for end of string
    {
       path++;
 
