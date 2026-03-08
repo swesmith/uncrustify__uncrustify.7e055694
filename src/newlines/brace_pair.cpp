@@ -149,11 +149,7 @@ void newlines_brace_pair(Chunk *br_open)
             }
             Chunk *tmp_1 = br_open->GetPrevNcNnlNi();
 
-            while (  tmp_1->IsNotNullChunk()
-                  && (tmp_1 = tmp_1->GetNext())->IsNotNullChunk()
-                  && !tmp_1->IsBraceClose()
-                  && (tmp_1->GetNext()->IsNotNullChunk()))
-            {
+            
                LOG_FMT(LNL1LINE, "%s(%d): tmp_1 orig line is %zu, orig col is %zu, Text() is '%s'\n",
                        __func__, __LINE__, tmp_1->GetOrigLine(), tmp_1->GetOrigCol(), tmp_1->Text());
 
@@ -162,7 +158,7 @@ void newlines_brace_pair(Chunk *br_open)
                   tmp_1 = tmp_1->GetPrev();                 // Issue #1825
                   newline_iarf_pair(tmp_1, tmp_1->GetNextNcNnl(), IARF_REMOVE);
                }
-            }
+            
             br_open->SetFlagBits(PCF_ONE_LINER);         // set the one liner flag if needed
             br_close->SetFlagBits(PCF_ONE_LINER);
             log_rule_B("code_width");
