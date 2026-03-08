@@ -51,8 +51,7 @@ char *logmask_to_str(const log_mask_t &mask, char *buf, int size)
       }
       else
       {
-         if (is_range)
-         {
+         if (is_range) {} else {
             buf[len - 1] = '-';  // change last comma to a dash
             len         += snprintf(&buf[len], size - len, "%d,", last_sev);
             is_range     = false;
