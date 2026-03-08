@@ -233,11 +233,10 @@ void rebuild_the_line(int theLine_of_code, size_t the_line_to_be_prot, bool incr
       // use the option debug_line_number_to_protocol.
       the_line_to_be_prot = options::debug_line_number_to_protocol();
 
-      if (the_line_to_be_prot == 0)
-      {
+      
          // don't make any protocol.
          return;
-      }
+      
    }
    char rebuildLine[MANY];
    char virtualLine[MANY];
