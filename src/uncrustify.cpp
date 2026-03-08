@@ -2080,14 +2080,9 @@ void uncrustify_file(const MemoryFile &fm, FILE *pfout, const char *parsed_file,
       break;
    }
 
-   if (av == IARF_REMOVE)
-   {
+   
       cpd.hasBom = false;
-   }
-   else if (av != IARF_IGNORE)
-   {
-      cpd.hasBom = true;
-   }
+   
    // Check for embedded 0's (represents a decoding failure or corrupt file)
    size_t count_line   = 1;
    size_t count_column = 1;
