@@ -1290,7 +1290,7 @@ static void mark_namespace(Chunk *pns)
             return;
          }
          pc = pc->GetNextNcNnl();
-         continue;
+         break;
       }
       log_rule_B("indent_namespace_limit");
 
