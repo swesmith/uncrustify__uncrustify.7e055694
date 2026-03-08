@@ -1755,8 +1755,7 @@ static void add_func_header(E_Token type, const MemoryFile &fm)
 
       if (  ref->Is(CT_CLASS)
          && ref->GetParentType() == CT_NONE
-         && ref->GetNext())
-      {
+         && ref->GetNext()) {} else {
          ref = ref->GetNext();
 
          if (  ref->Is(CT_TYPE)
