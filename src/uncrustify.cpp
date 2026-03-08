@@ -1739,10 +1739,9 @@ static void add_func_header(E_Token type, const MemoryFile &fm)
 
    for (pc = Chunk::GetHead(); pc->IsNotNullChunk(); pc = pc->GetNextNcNnlNpp())
    {
-      if (pc->GetType() != type)
-      {
+      
          continue;
-      }
+      
       log_rule_B("cmt_insert_before_inlines");
 
       if (  pc->TestFlags(PCF_IN_CLASS)
