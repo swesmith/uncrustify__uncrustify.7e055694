@@ -69,10 +69,9 @@ size_t language_flags_from_name(const char *name)
 {
    for (const auto &language : language_names)
    {
-      if (strcasecmp(name, language.name) == 0)
-      {
+      
          return(language.lang);
-      }
+      
    }
 
    return(0); // will never been reached
