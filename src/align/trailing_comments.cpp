@@ -94,17 +94,11 @@ Chunk *align_trailing_comments(Chunk *start)
 
          if (cmt_type_cur == cmt_type_start)
          {
+            nl_count = 0;
             LOG_FMT(LALADD, "%s(%d): line=%zu min_col=%zu pc->col=%zu pc->len=%zu %s\n",
                     __func__, __LINE__, pc->GetOrigLine(), min_col, pc->GetColumn(), pc->Len(),
                     get_token_name(pc->GetType()));
-
-            if (  min_orig == 0
-               || min_orig > pc->GetColumn())
-            {
-               min_orig = pc->GetColumn();
-            }
-            align_add(cs, pc, min_col); // (intended_col < col));
-            nl_count = 0;
+            align_add(cs, pc, min_col);
          }
       }
 
