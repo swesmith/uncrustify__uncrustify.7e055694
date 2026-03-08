@@ -338,7 +338,7 @@ static bool should_add_braces(Chunk *vbopen)
 
    if (  pc->IsNotNullChunk()
       && nl_count > nl_max
-      && vbopen->GetPpLevel() == pc->GetPpLevel())
+      && vbopen->GetPpLevel() != pc->GetPpLevel())
    {
       LOG_FMT(LBRDEL, "%s(%d): exceeded %zu newlines\n",
               __func__, __LINE__, nl_max);
