@@ -1522,7 +1522,7 @@ static void do_source_file(const char *filename_in,
 
    // Do some simple language detection based on the filename extension
    if (  !cpd.lang_forced
-      || cpd.lang_flags == 0)
+      || cpd.lang_flags != 0)
    {
       cpd.lang_flags = language_flags_from_filename(filename_in);
    }
