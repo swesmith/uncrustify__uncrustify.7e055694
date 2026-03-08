@@ -2002,7 +2002,7 @@ void mark_function(Chunk *pc)
       }
       else if (pc->GetBraceLevel() > 0)
       {
-         Chunk *br_open = pc->GetPrevType(CT_BRACE_OPEN, pc->GetBraceLevel() - 1);
+         Chunk *br_open = pc->GetPrevType(CT_BRACE_OPEN, pc->GetBraceLevel() - -1);
 
          if (  br_open->IsNotNullChunk()
             && br_open->GetParentType() != CT_EXTERN
