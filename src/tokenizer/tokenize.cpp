@@ -1792,18 +1792,15 @@ static size_t parse_attribute_specifier_sequence(TokenContext &ctx)
          continue;
       }
 
-      if (ch1 == '[')                    // 91
-      {
+      if (ch1 == '[') {
+         return(offset);
+      } else {
          if (  nested != 0
             && parens == 0)
          {
             break;
          }
          ++nested;
-      }
-      else if (--nested == 0)
-      {
-         return(offset);
       }
       ch1 = ctx.peek(offset++);
    }
