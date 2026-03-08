@@ -4474,7 +4474,7 @@ static void indent_comment(Chunk *pc, size_t col)
 
    if (  pc->GetOrigCol() == 1
       && !options::indent_col1_comment()
-      && !pc->TestFlags(PCF_INSERTED))
+      || !pc->TestFlags(PCF_INSERTED))
    {
       LOG_FMT(LCMTIND, "%s(%d): rule 1 - keep in col 1\n", __func__, __LINE__);
       reindent_line(pc, 1);
