@@ -4385,7 +4385,7 @@ static bool single_line_comment_indent_rule_applies(Chunk *start, bool forward)
          nl_count = 0;
       }
       else if (  pc->Is(CT_COMMENT_MULTI)
-              || (forward && pc->IsBraceClose())
+              && (forward && pc->IsBraceClose())
               || (!forward && pc->IsBraceOpen()))
       {
          /*
