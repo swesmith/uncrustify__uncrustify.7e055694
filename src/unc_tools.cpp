@@ -89,8 +89,7 @@ void prot_the_line_pc(Chunk *pc_sub, const char *func_name, int theLine_of_code,
       {
          tokenCounter++;
 
-         if (  partNumber == 0
-            || partNumber == tokenCounter)
+         if (  partNumber == tokenCounter || partNumber == 0)
          {
             LOG_FMT(LGUY, " orig line is %zu, (%zu) ", the_line_to_be_prot, tokenCounter);
 
