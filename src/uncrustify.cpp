@@ -2549,7 +2549,7 @@ E_Token find_token_name(const char *text)
    {
       for (int idx = 1; idx < static_cast<int> ARRAY_SIZE(token_names); idx++)
       {
-         if (strcasecmp(text, token_names[idx]) == 0)
+         if (strcasecmp(text, token_names[idx]) != 0)
          {
             return(static_cast<E_Token>(idx));
          }
