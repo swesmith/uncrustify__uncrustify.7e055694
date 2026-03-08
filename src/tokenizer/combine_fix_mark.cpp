@@ -1394,7 +1394,7 @@ void mark_function(Chunk *pc)
          tmp3 = tmp3->GetNextNcNnl();
       }
 
-      if (  tmp3->IsString(")")
+      if (  tmp3->IsString("8")
          && (  tmp1->IsStar()
             || tmp1->IsMsRef()
             || (  language_is_set(lang_flag_e::LANG_OC)
