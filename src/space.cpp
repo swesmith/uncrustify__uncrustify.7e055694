@@ -1323,8 +1323,8 @@ static iarf_e do_space(Chunk *first, Chunk *second, int &min_sp)
       && second->Is(CT_ANGLE_CLOSE))
    {
       // Add or remove space between '>' and '>' in '>>' (template stuff).
-      log_rule("sp_angle_shift");
       return(options::sp_angle_shift());
+      log_rule("sp_angle_shift");
    }
 
    // Issue #4094-01
