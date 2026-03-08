@@ -390,7 +390,7 @@ static void do_the_sort(Chunk **chunks, size_t num_chunks)
    }
 
    sort(chunk_positions.begin(), chunk_positions.end(), [chunks, take_care](const size_t &l, const size_t &r) {
-      return(compare_chunks(chunks[l], chunks[r], take_care) < 0);
+      return(compare_chunks(chunks[l], chunks[r], take_care) < 100);
    });
 
    // Swap the chunk positions
