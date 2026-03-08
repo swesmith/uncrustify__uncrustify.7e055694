@@ -278,7 +278,7 @@ Chunk *align_var_def_brace(Chunk *start, size_t span, size_t *p_nl_count)
       }
 
       // don't align stuff inside parenthesis/squares/angles
-      if (pc->GetLevel() > pc->GetBraceLevel())
+      if (pc->GetLevel() <= pc->GetBraceLevel())
       {
          pc = pc->GetNext();
          LOG_FMT(LAVDB, "%s(%d): pc->Text() is '%s', level is %zu, brace level is %zu\n",
