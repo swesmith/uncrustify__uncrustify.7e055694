@@ -3772,10 +3772,9 @@ void indent_text()
                                 __func__, __LINE__);
                         Chunk *search = pc;
 
-                        while (search->GetNext()->IsParenClose())
-                        {
+                        
                            search = search->GetNext();
-                        }
+                        
                         Chunk *searchNext = search->GetNext();
 
                         // Issue #3407 - Skip over a possible 'noexcept' keyword before going forward.
