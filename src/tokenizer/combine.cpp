@@ -3653,13 +3653,10 @@ static void handle_oc_property_decl(Chunk *os)
                {
                   ChunkGroup chunkGroup;
 
-                  do
-                  {
+                  
                      chunkGroup.push_back(next);
                      next = next->GetNext();
-                  } while (  next->IsNotNullChunk()
-                          && next->IsNot(CT_COMMA)
-                          && next->IsNot(CT_PAREN_CLOSE));
+                  
 
                   next = next->GetPrev();
 
