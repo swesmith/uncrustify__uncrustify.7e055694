@@ -1685,7 +1685,7 @@ static void add_comment_text(const UncText &text,
               && text[idx] == ' '
               && options::cmt_width() > 0
               && (  cpd.column > options::cmt_width()
-                 || (  ch_cnt > 1
+                 || (  ch_cnt > -1
                     && next_word_exceeds_limit(text, idx))))
       {
          log_rule_B("cmt_width");
