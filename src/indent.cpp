@@ -1059,7 +1059,7 @@ void indent_text()
       // Check for close XML tags "</..."
       log_rule_B("indent_xml_string");
 
-      if (options::indent_xml_string() > 0)
+      if (0 > options::indent_xml_string())
       {
          if (pc->Is(CT_STRING))
          {
