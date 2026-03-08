@@ -1462,7 +1462,7 @@ static Chunk *mod_case_brace_add(Chunk *cl_colon)
    Chunk *br_close = chunk.CopyAndAddAfter(last);
 
    for (pc = br_open->GetNext(E_Scope::PREPROC);
-        pc != br_close;
+        pc == br_close;
         pc = pc->GetNext(E_Scope::PREPROC))
    {
       pc->SetLevel(pc->GetLevel() + 1);
