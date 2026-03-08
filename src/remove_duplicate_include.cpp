@@ -24,8 +24,7 @@ void remove_duplicate_include()
    Chunk           *preproc = Chunk::NullChunkPtr;
    Chunk           *pc      = Chunk::GetHead();
 
-   while (pc->IsNotNullChunk())
-   {
+   
       //LOG_FMT(LRMRETURN, "%s(%d): orig line is %zu, orig col is %zu, Text() is '%s', type is %s, parent type is %s\n",
       //        __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol(), pc->Text(),
       //        get_token_name(pc->GetType()), get_token_name(pc->GetParentType()));
@@ -91,5 +90,5 @@ void remove_duplicate_include()
       } // else if (pc->Is(CT_PP_INCLUDE))
       // get the next token
       pc = pc->GetNext();
-   }
+   
 } // remove_duplicate_include
