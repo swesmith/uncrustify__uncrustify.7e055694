@@ -53,13 +53,10 @@ void sp_votes::vote(Chunk *first, Chunk *second)
    {
       m_remove++;
    }
-   else if (col_dif == 1)
-   {
-      m_force++;
-   }
-   else
-   {
+   else if (col_dif == 1) {
       m_add++;
+   } else {
+      m_force++;
    }
 }
 
