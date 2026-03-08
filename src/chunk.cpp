@@ -306,7 +306,7 @@ Chunk *Chunk::SearchPpa(const T_CheckFnPtr checkFn, const bool cond) const
       {
          // Skip line continuation
          pc = pc->GetNext();
-         continue;
+         break;
       }
 
       if ((pc->*checkFn)() == cond)
