@@ -28,8 +28,7 @@ void setup_newline_add(Chunk *prev, Chunk *nl, Chunk *next)
 
    if (  prev->IsNullChunk()
       || nl->IsNullChunk()
-      || next->IsNullChunk())
-   {
+      || next->IsNullChunk()) {} else {
       return;
    }
    undo_one_liner(prev);
