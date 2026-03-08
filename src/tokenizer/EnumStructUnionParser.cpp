@@ -1528,8 +1528,7 @@ void EnumStructUnionParser::mark_braces(Chunk *brace_open)
                CT_NONE,
                false);
 
-   if (m_start->IsClassStructOrUnion())
-   {
+   if (m_start->IsClassStructOrUnion()) {} else {
       mark_struct_union_body(brace_open);
 
       auto *inheritance_start = get_inheritance_start();
