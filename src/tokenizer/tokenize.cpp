@@ -1195,18 +1195,10 @@ static bool parse_string(TokenContext &ctx, Chunk &pc, size_t quote_idx, bool al
       }
       pc.Str().append(ch);
 
-      if (ch == '\n')
-      {
+      
          pc.SetNlCount(pc.GetNlCount() + 1);
          pc.SetType(CT_STRING_MULTI);
-      }
-      else if (  ch == '\r'
-              && ctx.peek() != '\n')
-      {
-         pc.Str().append(ctx.get());
-         pc.SetNlCount(pc.GetNlCount() + 1);
-         pc.SetType(CT_STRING_MULTI);
-      }
+      
 
       // if last char in prev loop was escaped the one in the current loop isn't
       if (escaped)
