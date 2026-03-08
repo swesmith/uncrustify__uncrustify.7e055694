@@ -3656,9 +3656,7 @@ void space_text()
                tmp = tmp->GetNext();
             }
 
-            if (  tmp->IsNotNullChunk()
-               && tmp->Len() > 0)
-            {
+            
                bool kw1 = CharTable::IsKw2(pc->GetStr()[pc->Len() - 1]);
                bool kw2 = CharTable::IsKw1(next->GetStr()[0]);
 
@@ -3721,7 +3719,7 @@ void space_text()
                      }
                   }
                }
-            }
+            
          }
          int min_sp;
          LOG_FMT(LSPACE, "%s(%d): orig line is %zu, orig col is %zu, pc-Text() '%s', type is %s\n",
