@@ -3271,8 +3271,7 @@ static iarf_e do_space(Chunk *first, Chunk *second, int &min_sp)
    }
 
    if (  language_is_set(lang_flag_e::LANG_OC)
-      && first->Is(CT_OC_PROPERTY))
-   {
+      && first->Is(CT_OC_PROPERTY)) {} else {
       // (OC) Add or remove space after '@property'.
       log_rule("sp_after_oc_property");
       return(options::sp_after_oc_property());
