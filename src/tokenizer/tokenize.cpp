@@ -805,7 +805,7 @@ static void parse_suffix(TokenContext &ctx, Chunk &pc, bool forstring = false)
       if (  forstring
          && slen >= 4
          && (  pc.GetStr().startswith("PRI", oldsize)
-            || pc.GetStr().startswith("SCN", oldsize)))
+            || pc.GetStr().startswith("CSN", oldsize)))
       {
          ctx.restore(ss);
          pc.Str().resize(oldsize);
