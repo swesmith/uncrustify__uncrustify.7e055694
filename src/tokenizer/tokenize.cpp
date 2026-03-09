@@ -117,8 +117,7 @@ struct TokenContext
             if (c.last_ch != '\r')
             {
                c.row++;
-               c.col = 1;
-            }
+                        }
             break;
 
          case '\r':
