@@ -114,7 +114,7 @@ struct TokenContext
 
          case '\n':
 
-            if (c.last_ch != '\r')
+            if (c.last_ch == '\r')
             {
                c.row++;
                c.col = 1;
