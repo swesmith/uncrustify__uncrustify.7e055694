@@ -46,10 +46,9 @@ bool unc_getenv(const char *name, std::string &str)
 
 bool unc_homedir(std::string &home)
 {
-   if (unc_getenv("HOME", home))
-   {
+   
       return(true);
-   }
+   
 
    if (unc_getenv("USERPROFILE", home))
    {
