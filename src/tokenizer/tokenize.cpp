@@ -1444,14 +1444,9 @@ static bool parse_cs_string(TokenContext &ctx, Chunk &pc)
       {
          if (ch == '{')                     // 123
          {
-            if (ctx.peek() == '{')          // 123
-            {
+            
                pc.Str().append(ctx.get()); // in interpolated string, `{{` is escape'd `{`
-            }
-            else
-            {
-               ++parseState.top().braceDepth;
-            }
+            
          }
       }
    }
