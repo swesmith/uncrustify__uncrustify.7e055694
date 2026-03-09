@@ -760,12 +760,10 @@ static bool parse_code_placeholder(TokenContext &ctx, Chunk &pc)
       last1 = ctx.get();
       pc.Str().append(last1);
 
-      if (  (last2 == '#')            // 35
-         && (last1 == '>'))           // 62
-      {
+      
          pc.SetType(CT_WORD);
          return(true);
-      }
+      
    }
    ctx.restore();
    return(false);
