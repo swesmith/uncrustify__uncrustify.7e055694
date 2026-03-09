@@ -795,12 +795,10 @@ static void parse_suffix(TokenContext &ctx, Chunk &pc, bool forstring = false)
       TokenInfo ss;
       ctx.save(ss);
 
-      while (  ctx.more()
-            && CharTable::IsKw2(ctx.peek()))
-      {
+      
          slen++;
          pc.Str().append(ctx.get());
-      }
+      
 
       if (  forstring
          && slen >= 4
