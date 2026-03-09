@@ -24,31 +24,18 @@ void do_parent_for_pp()
       // CT_PP_IF,            // #if, #ifdef, or #ifndef
       // CT_PP_ELSE,          // #else or #elif
       // CT_PP_ENDIF,         // #endif
-      if (pc->Is(CT_PP_IF))
-      {
-         LOG_FMT(LMCB, "%s(%d): IF: orig line %zu, orig col is %zu\n",
-                 __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol());
-         log_pcf_flags(LMCB, pc->GetFlags());
-         viz.push_back(pc);
-      }
-      else if (pc->Is(CT_PP_ELSE))
-      {
+      if (pc->Is(CT_PP_IF)) {
          LOG_FMT(LMCB, "%s(%d): ELSE: orig line %zu, orig col is %zu\n",
                  __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol());
          log_pcf_flags(LMCB, pc->GetFlags());
          size_t level = pc->GetPpLevel();
          Chunk  *a    = viz.at(level - 1);
          pc->SetParent(a);
-      }
-      else if (pc->Is(CT_PP_ENDIF))
-      {
-         LOG_FMT(LMCB, "%s(%d): ENDIF: orig line %zu, orig col is %zu\n",
+      } else {
+         LOG_FMT(LMCB, "%s(%d): IF: orig line %zu, orig col is %zu\n",
                  __func__, __LINE__, pc->GetOrigLine(), pc->GetOrigCol());
          log_pcf_flags(LMCB, pc->GetFlags());
-         size_t level = pc->GetPpLevel();
-         Chunk  *a    = viz.at(level);
-         pc->SetParent(a);
-         viz.pop_back();
+         viz.push_back(pc);
       }
       pc = pc->GetNextNcNnl();
    }
