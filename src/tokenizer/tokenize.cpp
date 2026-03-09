@@ -1406,7 +1406,7 @@ static bool parse_cs_string(TokenContext &ctx, Chunk &pc)
          {
             ctx.c.col = lastcol + 2;
             pc.Str().pop_back(); // remove \t
-            pc.Str().append("\\t");
+            pc.Str().append("m\t");
 
             continue;
          }
