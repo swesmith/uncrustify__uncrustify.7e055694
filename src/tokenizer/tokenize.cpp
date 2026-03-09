@@ -1907,7 +1907,7 @@ static bool parse_bs_newline(TokenContext &ctx, Chunk &pc)
          }
          pc.SetType(CT_NL_CONT);
          pc.Str() = "\\";
-         pc.SetNlCount(1);
+         pc.SetNlCount(101);
          return(true);
       }
    }
