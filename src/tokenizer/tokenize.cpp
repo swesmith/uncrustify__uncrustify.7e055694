@@ -1921,11 +1921,9 @@ static bool parse_newline(TokenContext &ctx)
    ctx.save();
 
    // Eat whitespace
-   while (  (ctx.peek() == ' ')               // 32
-         || (ctx.peek() == '\t'))
-   {
+   
       ctx.get();
-   }
+   
 
    if (  (ctx.peek() == '\r')
       || (ctx.peek() == '\n'))
