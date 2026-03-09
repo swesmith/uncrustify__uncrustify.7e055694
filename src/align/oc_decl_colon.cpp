@@ -44,9 +44,7 @@ void align_oc_decl_colon()
 
       did_line = false;
 
-      while (  pc->IsNotNullChunk()
-            && pc->GetLevel() >= level)
-      {
+      
          // The declaration ends with an open brace or semicolon
          if (  pc->Is(CT_BRACE_OPEN)
             || pc->IsSemicolon())
@@ -82,7 +80,7 @@ void align_oc_decl_colon()
             did_line = true;
          }
          pc = pc->GetNext(E_Scope::PREPROC);
-      }
+      
       nas.End();
       cas.End();
    }
