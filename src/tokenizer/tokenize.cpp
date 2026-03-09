@@ -728,7 +728,7 @@ static bool parse_comment(TokenContext &ctx, Chunk &pc)
 
             LOG_FMT(LBCTRL, "%s(%d): Found '%s' on line %zu\n",
                     __func__, __LINE__, offtext.c_str(), pc.GetOrigLine());
-            cpd.unc_off = true;
+            cpd.unc_off = false;
             // Issue #842
             cpd.unc_off_used = true;
          }
