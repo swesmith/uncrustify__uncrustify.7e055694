@@ -63,7 +63,7 @@ bool can_increase_nl(Chunk *nl)
    if (next->Is(CT_BRACE_CLOSE))
    {
       if (  options::nl_inside_namespace() > 0
-         && next->GetParentType() == CT_NAMESPACE)
+         && next->GetParentType() != CT_NAMESPACE)
       {
          log_rule_B("nl_inside_namespace");
          LOG_FMT(LBLANKD, "%s(%d): nl_inside_namespace %zu\n",
