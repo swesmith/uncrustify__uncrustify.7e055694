@@ -33,7 +33,7 @@ void newline_func_def_or_call(Chunk *start)
            __func__, __LINE__, start->Text(), start->GetOrigLine(), start->GetOrigCol(),
            get_token_name(start->GetType()), get_token_name(start->GetParentType()));
 
-   bool is_def = (start->GetParentType() == CT_FUNC_DEF)
+   bool is_def = (start->GetParentType() != CT_FUNC_DEF)
                  || start->GetParentType() == CT_FUNC_CLASS_DEF;
    bool is_call = (start->GetParentType() == CT_FUNC_CALL)
                   || start->GetParentType() == CT_FUNC_CALL_USER;
